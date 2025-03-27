@@ -1,0 +1,85 @@
+{% extends "navbar_admin.html" %}
+
+{% block navbar_admin %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>{% if offer_id %}Edit Offer{% else %}Add Offer{% endif %} - Shree Laxmi Watch Co.</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-fluid pt-5 pb-3">
+        <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4">
+            <span class="bg-secondary pr-3">{% if offer_id %}Edit{% else %}Add{% endif %} Offer</span>
+        </h2>
+
+        <!-- Add custom style content before form -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-8 col-md-10">
+                <div class="alert alert-info text-center">
+                    <strong>Important:</strong> Please fill out all the necessary details below to {% if offer_id %}edit{% else %}create{% endif %} an offer.
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <!-- Add custom styles to form fields -->
+                    <div class="form-group">
+                        <label for="offer_name">Offer Name</label>
+                        <input type="text" class="form-control" id="offer_name" name="offer_name" placeholder="Enter Offer Name" value="{{ form.offer_name.value }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="offer_discount">Discount Percentage</label>
+                        <input type="number" class="form-control" id="offer_discount" name="offer_discount" placeholder="Enter Discount Percentage" value="{{ form.offer_discount.value }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="start_date">Start Date</label>
+                        <input type="date" class="form-control" id="offer_start_date" name="offer_start_date" value="{{ form.offer_start_date.value|date:'Y-m-d' }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end_date">End Date</label>
+                        <input type="date" class="form-control" id="offer_end_date" name="offer_end_date" value="{{ form.offer_end_date.value|date:'Y-m-d' }}" required>
+                    </div>
+
+                    {% if offer.offer_image %}
+                        <div class="form-group">
+                            <label for="image">Current Image</label>
+                            <div>
+                                <img src="{{ offer.offer_image.url }}" alt="Current Image" style="max-width: 100px; margin-bottom: 10px;">
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <!-- Image Upload Section -->
+                    <div class="form-group">
+                        <label for="image">Offer Image (Optional)</label>
+                        <input type="file" class="form-control-file" id="offer_image" name="offer_image" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">{% if offer_id %}Save Changes{% else %}Add Offer{% endif %}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+{% endblock %}

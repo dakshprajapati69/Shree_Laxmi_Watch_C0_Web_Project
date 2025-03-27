@@ -1,0 +1,206 @@
+{% extends 'navbar.html' %}
+{% block navbar %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Detail - Shree Laxmi Watch Co.</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <!-- Breadcrumb Start -->
+    <div class="container-fluid">
+        <div class="row px-xl-5">
+            <div class="col-12">
+                <nav class="breadcrumb bg-light mb-30">
+                    <a class="breadcrumb-item text-dark" href="#">Home</a>
+                    <a class="breadcrumb-item text-dark" href="#">Shop</a>
+                    <span class="breadcrumb-item active">Order Detail</span>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb End -->
+<!-- Order Detail Start -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+        <div class="col-lg-8 mb-5">
+            <h2 class="text-center">Order #{{ order.order_id }} - Details</h2>
+
+            <h4>Order Information</h4>
+            <p><strong>Order ID:</strong> {{ order.order_id }}</p>
+            <p><strong>Date:</strong> {{ order.order_date_time|date:"d M Y" }}</p>
+            <p><strong>Total Amount:</strong> &#8377; {{ order.order_amount }}</p>
+            <p><strong>Payment Mode:</strong> {{ order.payment_id.payment_mode }}</p>
+            <p><strong>Delivery Status:</strong> {{ order.delivery_status }}</p>
+
+            <h4>Ordered Items</h4>
+            <table class="table table-light table-borderless table-hover text-center mb-0">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Product Image</th>
+                        <th>Product Name</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                       
+                    </tr>
+                </thead>
+                <tbody class="align-middle">
+                    {% for item in order_items %}
+                        <tr>
+                            <td class="align-middle">
+                                {% if item.product_id.images.all %}
+                                    {% for img in item.product_id.images.all %}
+                                        {% if forloop.first %}
+                                            <img src="{{ img.image_path.url }}" alt="{{ item.product_id.product_name }}" width="50" height="50">
+                                        {% endif %}
+                                    {% endfor %}
+                                {% else %}
+                                    <span>No Image</span>
+                                {% endif %}
+                            </td>
+                            <td class="align-middle">{{ item.product_id.product_name }}</td>
+                            <td class="align-middle">{{ item.qty }}</td>
+                            <td class="align-middle">&#8377; {{ item.price }}</td>
+                           
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <!-- Cancel button placed outside the table but still aligned right -->
+            <div class="text-right mt-4">
+                {% if order.delivery_status != 'Delivered' and not order.is_cancel %}
+                    <!-- Button to cancel order -->
+                    <form action="" method="post" style="display:inline;" id="cancel-order-form">
+                        {% csrf_token %}
+                        <button type="button" class="btn btn-danger btn-sm" data-toggle="modal" data-target="#cancelModal" data-order-id="{{ order.id }}">
+                            Cancel Order
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+            
+            <!-- Modal for cancellation reason -->
+            <div class="modal fade" id="cancelModal" tabindex="-1" role="dialog" aria-labelledby="cancelModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="cancelModalLabel">Cancel Order Reason</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="cancel-reason-form" method="post" action="">
+                                {% csrf_token %}
+                                <input type="hidden" name="order_id" id="order_id">
+                                <div class="form-group">
+                                    <label for="cancel_reason">Please provide a reason for cancellation:</label>
+                                    <textarea class="form-control" id="cancel_reason" name="cancel_reason" required></textarea>
+                                </div>
+                                <div class="form-group text-right">
+                                    <button type="submit" class="btn btn-danger">Confirm Cancellation</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Display Order Cancellation Info if applicable -->
+            {% if order.is_cancel %}
+                <h4>Order Canceled</h4>
+                <p><strong>Cancel Description:</strong> {{ order.cancel_order_description }}</p>
+                <p><strong>Cancel Date:</strong> {{ order.cancel_order_datetime|date:"d M Y" }}</p>
+            {% endif %}
+
+            <!-- Display Order Return Info if applicable -->
+            {% if order.is_returned %}
+                <h4>Order Returned</h4>
+                <p><strong>Return Description:</strong> {{ order.return_order_description }}</p>
+                <p><strong>Return Date:</strong> {{ order.return_order_datetime|date:"d M Y" }}</p>
+            {% endif %}
+
+            <!-- Add Generate Invoice Button -->
+            {% if not order.is_cancel %}
+                <div class="text-center mt-4">
+                    <form action="{% url 'genrate_pdf' order.order_id %}" method="get">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary btn-lg">Generate Invoice</button>
+                    </form>
+                </div>
+            {% endif %}
+            
+        </div>
+
+        <!-- Sidebar or Additional Information Section (Optional) -->
+        <div class="col-lg-4">
+            <!-- You can add additional information, promotions, or related orders here -->
+        </div>
+    </div>
+</div>
+<!-- Order Detail End -->
+
+
+    {% include "footer.html" %}
+    {% block footer %}{% endblock footer %}
+    <!-- Footer End -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+    // Handle clicking on the cancel button
+    $('#cancelModal').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget); // Button that triggered the modal
+        var orderId = button.data('order-id'); // Extract the order ID
+
+        // Set the order ID in the form
+        var modal = $(this);
+        modal.find('#order_id').val(orderId);
+    });
+
+    // Handle the form submission for cancelling the order
+    $('#cancel-reason-form').on('submit', function (event) {
+        event.preventDefault(); // Prevent default form submission
+
+        var orderId = $('#order_id').val();
+        var cancelReason = $('#cancel_reason').val();
+
+        // Send the cancel reason to the server via AJAX
+        $.ajax({
+            url: "{% url 'cancel_product' %}", // URL for handling cancellation
+            method: "POST",
+            data: {
+                'order_id': orderId,
+                'cancel_reason': cancelReason,
+                'csrfmiddlewaretoken': '{{ csrf_token }}'
+            },
+            success: function (response) {
+                if (response.success) {
+                    // Close the modal
+                    $('#cancelModal').modal('hide');
+
+                    // Optionally, update the UI to show the order is canceled
+                    alert('Order has been canceled');
+                    location.reload(); // Refresh the page to reflect changes
+                } else {
+                    alert('Error cancelling order. Please try again.');
+                }
+            },
+            error: function () {
+                alert('An error occurred. Please try again.');
+            }
+        });
+    });
+});
+
+    </script>
+</body>
+
+</html>
+{% endblock  %}

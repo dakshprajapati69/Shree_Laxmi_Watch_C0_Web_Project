@@ -1,0 +1,171 @@
+
+{% extends "navbar.html" %}
+{% block navbar %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Help - Laxmi Watches</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">  
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        section {
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        h2 {
+            color: #007BFF;
+        }
+
+        .help-item {
+            margin-bottom: 15px;
+        }
+
+        .help-item h3 {
+            margin: 0;
+            color: #555;
+        }
+
+        .help-item p {
+            margin-top: 5px;
+            color: #666;
+        }
+
+        .help-item ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Laxmi Watches - Help Page</h1>
+    </header>
+
+    <section>
+
+        <div class="help-item">
+            <h3>1. How do I place an order?</h3>
+            <p>To place an order:</p>
+            <ul>
+                <li>Browse through our categories and select the watch you want.</li>
+                <li>Add the selected watch to your cart.</li>
+                <li>Go to your cart and review your selection.</li>
+                <li>Proceed to checkout and fill in your shipping details.</li>
+                <li>Select your preferred payment method and complete the payment.</li>
+                <li>You will receive an order confirmation and shipment details via email.</li>
+            </ul>
+        </div>
+
+        <div class="help-item">
+            <h3>2. What payment methods do you accept?</h3>
+            <p>We accept the following payment methods:</p>
+            <ul>
+                <li>Credit/Debit Cards</li>
+                <li>Net Banking</li>
+                <li>Razorpay (for online payments)</li>
+            </ul>
+        </div>
+
+        <div class="help-item">
+            <h3>3. Can I modify or cancel my order?</h3>
+            <p>Once your order is placed, it is processed immediately to ensure prompt shipping. If you'd like to make changes or cancel your order, please contact us within 24 hours via our support page. After that, we may not be able to accommodate changes.</p>
+        </div>
+
+        <div class="help-item">
+            <h3>4. How can I track my order?</h3>
+            <p>Once your order has shipped, you will receive a tracking number via email. Use it on our courier partner’s website to track your package.</p>
+        </div>
+
+        <div class="help-item">
+            <h3>5. What should I do if my item is damaged or defective?</h3>
+            <p>If you receive a damaged or defective item, please contact our support team within 7 days of delivery. Provide your order ID, a description of the issue, and photos of the damaged product. We will arrange for a return or exchange.</p>
+        </div>
+
+        <div class="help-item">
+            <h3>6. How do I return or exchange an item?</h3>
+            <p>You can return or exchange an item within 30 days of delivery. Please ensure the item is unused, in its original packaging, and includes all tags. For more details, visit our return and exchange policy page.</p>
+        </div>
+
+        <div class="help-item">
+            <h3>7. Do you offer international shipping?</h3>
+            <p>Currently, we offer shipping within India. We are working on expanding our service to other countries, and we will update our website when international shipping becomes available.</p>
+        </div>
+
+        <div class="help-item">
+            <h3>8. How do I contact customer support?</h3>
+            <p>You can reach our customer support team by:</p>
+            <ul>
+                <li>Email: SLWC@gmail.com</li>
+                <li>Phone: +91 99797 74933</li>
+                
+            </ul>
+        </div>
+    </section>
+    <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+    {% include "footer.html" %}
+    {% block footer %}{% endblock footer %}
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    
+    <!-- Template Javascript -->
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>
+{% endblock navbar %}

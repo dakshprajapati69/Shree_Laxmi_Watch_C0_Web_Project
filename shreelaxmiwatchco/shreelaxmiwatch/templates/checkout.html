@@ -1,0 +1,252 @@
+{% extends "navbar.html" %}
+{% block navbar %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Shree Laxmi Watch Co.</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">  
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+</head>
+
+<body>
+    <!-- Breadcrumb Start -->
+    <div class="container-fluid">
+        <div class="row px-xl-5">
+            <div class="col-12">
+                <nav class="breadcrumb bg-light mb-30">
+                    <a class="breadcrumb-item text-dark" href="#">Home</a>
+                    <a class="breadcrumb-item text-dark" href="#">Shop</a>
+                    <span class="breadcrumb-item active">Checkout</span>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb End -->
+
+
+    <!-- Checkout Start -->
+    <div class="container-fluid">
+        <div class="row px-xl-5">
+            <div class="col-lg-8">
+                <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Billing Address</span></h5>
+                <div class="bg-light p-30 mb-5">
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label>First Name</label>
+                            <input class="form-control" type="text" placeholder="FirstName" value="{{user.firstname}}" readonly>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Last Name</label>
+                            <input class="form-control" type="text" placeholder="LastName" value="{{user.lastname}}" readonly>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>E-mail</label>
+                            <input class="form-control" type="text" placeholder="example@email.com" value="{{user.useremail}}" readonly>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Mobile No</label>
+                            <input class="form-control" type="text" placeholder="Phone No." value="{{user.userphone}}" readonly>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Address</label>
+                            <input class="form-control" type="text" placeholder="Address" value="{{user.address}}" readonly>
+                        </div>
+                        
+                        <div class="col-md-6 form-group">
+                            <label>Area</label>
+                            <input class="form-control" type="text" placeholder="Area" value="{{area.area_name}}" readonly>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>City</label>
+                            <input class="form-control" type="text" placeholder="City" value="{{city.city_name}}" readonly>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>State</label>
+                            <input class="form-control" type="text" placeholder="State" value="{{state.state_name}}" readonly>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Pin Code</label>
+                            <input class="form-control" type="text" placeholder="PinCode" value="{{area.area_pincode}}" readonly>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" class="custom-control-input" id="shipto">
+                                <label class="custom-control-label" for="shipto"  data-toggle="collapse" data-target="#shipping-address">Ship to different address</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="collapse mb-5" id="shipping-address">
+                    <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Shipping Address</span></h5>
+                    <div class="bg-light p-30">
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>First Name</label>
+                                <input class="form-control" type="text" placeholder="FirstName">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Last Name</label>
+                                <input class="form-control" type="text" placeholder="LastName">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>E-mail</label>
+                                <input class="form-control" type="text" placeholder="example@email.com">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Mobile No</label>
+                                <input class="form-control" type="text" placeholder="Phone No.">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Address</label>
+                                <input class="form-control" type="text" placeholder="Address">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Area</label>
+                                <input class="form-control" type="text" placeholder="Area">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>City</label>
+                                <input class="form-control" type="text" placeholder="City">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>State</label>
+                                <input class="form-control" type="text" placeholder="State">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Pin Code</label>
+                                <input class="form-control" type="text" placeholder="Pin Code">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Order Summary</span></h5>
+                <div class="bg-light p-30 mb-5">
+                    {% if products %}
+                        {% for item in products %}
+                            <div class="d-flex justify-content-between">
+                                <p>{{ item.product.product_name }} (x{{ item.quantity }})</p>
+                                <p>&#8377; {{ item.total_item_price|floatformat:2 }}</p>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>No products in the cart.</p>
+                    {% endif %}
+                    
+                    <div class="d-flex justify-content-between">
+                        <p>Shipping</p>
+                        <p>&#8377; {{ shipping_cost }}</p>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <h5>Total</h5>
+                        <h5>&#8377; {{ grand_total|floatformat:2 }}</h5>
+                    </div>
+                </div>
+            
+            
+                <div class="mb-5">
+                    <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Payment</span></h5>
+                    <div class="bg-light p-30">
+                        <div class="form-group">
+                            <div class="custom-control custom-radio">
+                                <input type="radio" class="custom-control-input" name="payment" id="paypal">
+                                <label class="custom-control-label" for="paypal">Online</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="custom-control custom-radio">
+                                <input type="radio" class="custom-control-input" name="payment" id="directcheck">
+                                <label class="custom-control-label" for="directcheck">COD</label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-block btn-primary font-weight-bold py-3" id="razorpay-button">Place Order</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Checkout End -->
+
+    {% include "footer.html" %}
+    {% block footer %}{% endblock footer %}
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    
+    <!-- Template Javascript -->
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    <script>
+        // Ensure the DOM is fully loaded before attaching the click handler
+        document.getElementById('razorpay-button').onclick = function(e) {
+            e.preventDefault(); // Prevent the default button click behavior
+    
+            var razorpayOrderId = "{{ razorpay_order_id }}"; // Get Razorpay Order ID from Django context
+            var razorpayMerchantKey = "{{ razorpay_merchant_key }}"; // Get Razorpay Merchant Key from Django context
+            var callbackUrl = "{{ callback_url }}"; // Callback URL for the payment gateway
+    
+            var options = {
+                "key": razorpayMerchantKey, // Your Razorpay Merchant Key
+                "amount": "{{ grand_total | floatformat:2 }}", // Total amount in INR (Ensure it's in paise, i.e., multiplied by 100)
+                "currency": "INR",
+                "order_id": razorpayOrderId, // The Razorpay order ID
+                "name": "Shree Laxmi Watch Co.", // Name of your store/website
+                "description": "Payment for order",
+                "image": "https://example.com/logo.png", // Optionally add your logo
+                "callback_url": callbackUrl, // Callback URL to be hit after payment
+                "prefill": {
+                    "name": "{{ user.firstname }} {{ user.lastname }}", // User's name
+                    "email": "{{ user.useremail }}", // User's email
+                    "contact": "{{ user.userphone }}" // User's phone number
+                },
+                "theme": {
+                    "color": "#F37254" // Optional, you can change the button color to match your theme
+                }
+            };
+    
+            // Open the Razorpay payment modal
+            var rzp1 = new Razorpay(options);
+            rzp1.open();
+        };
+    </script>
+    
+    
+</body>
+
+</html>
+{% endblock navbar %}

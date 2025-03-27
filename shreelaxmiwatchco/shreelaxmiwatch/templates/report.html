@@ -1,0 +1,450 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Shree Laxmi Watch Co - Admin Dashboard</title>
+
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="{% static 'assets/vendors/feather/feather.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/ti-icons/css/themify-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/css/vendor.bundle.base.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/font-awesome/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/mdi/css/materialdesignicons.min.css' %}">
+    <!-- Plugin css for this page -->
+    <link rel="stylesheet" href="{% static 'assets/vendors/datatables.net-bs5/dataTables.bootstrap5.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/js/select.dataTables.min.css' %}">
+    <!-- inject:css -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Add dompurify library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.4.0/purify.min.js"></script>
+
+<!-- Add the jsPDF library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+
+    <!-- endinject -->
+    <link rel="shortcut icon" href="{% static 'assets/images/favicon.ico' %}" />
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fc;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-header {
+            background-color: #ffffff;
+            border-radius: 15px 15px 0 0;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #2e3a59;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2e3a59;
+        }
+
+        .card-text {
+            font-size: 30px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        .dashboard-header {
+            margin: 30px 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        .row {
+            margin-bottom: 30px;
+        }
+
+        .footer {
+            background-color: #f1f1f1;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            color: #7f8c8d;
+            border-top: 1px solid #ddd;
+            margin-top: 30px;
+        }
+
+        .btn-dashboard {
+            background-color: #009688;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            padding: 10px;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-dashboard:hover {
+            background-color: #00796b;
+        }
+
+        .chart-container {
+            margin-bottom: 30px;
+        }
+
+        .table-container {
+            margin-top: 30px;
+        }
+
+        .line-chart-gradient {
+            background: linear-gradient(45deg, rgba(92, 107, 192, 0.6), rgba(255, 193, 7, 0.6));
+        }
+
+        .chartjs-pie-tooltip {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            font-size: 14px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .chartjs-legend {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .chartjs-legend-item {
+            margin: 0 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        canvas {
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        canvas:hover {
+            transform: scale(1.05);
+        }
+
+        .container-fluid.page-body-wrapper {
+            display: flex;
+        }
+
+        .container-fluid.page-body-wrapper .container-scroller {
+            position: fixed;
+            height: 100%;
+            width: 250px;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .main-panel {
+            margin-left: 250px;
+            padding: 20px;
+            height: 100vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .content-wrapper {
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .table-responsive {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .card-body {
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-scroller">
+        <div class="container-fluid page-body-wrapper" style="display: flex; height: 100vh;">
+            <!-- Sidebar -->
+            {% include 'partials/sidebar.html' %}
+
+            <!-- Content -->
+            <div class="main-panel" style="margin-left: 250px; height: 100vh; overflow-y: auto;">
+                <div class="content-wrapper" style="height: 100%; overflow-y: auto; padding: 20px;">
+                    <div class="dashboard-header">
+                        <span>Generate Reports</span>
+                    </div>
+
+                    {% if messages %}
+                    <div class="alert alert-success">
+                        {% for message in messages %}
+                        <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Report Generation Form -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    Report Filters
+                                </div>
+                                <div class="card-body">
+                                    <form method="POST" action="{% url 'generate_reports' %}" id="reportForm">
+                                        {% csrf_token %}
+                                        <div class="row">
+                                            <!-- Date Range -->
+                                            <div class="col-md-3">
+                                                <label for="start_date">Start Date:</label>
+                                                <input type="date" id="start_date" name="start_date" class="form-control" required>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="end_date">End Date:</label>
+                                                <input type="date" id="end_date" name="end_date" class="form-control" required>
+                                            </div>
+                                            <!-- Report Type -->
+                                            <div class="col-md-3">
+                                                <label for="report_type">Report Type:</label>
+                                                <select id="report_type" name="report_type" class="form-control" required>
+                                                    <option value="sales">Sales Report</option>
+                                                    <option value="orders">Order Report</option>
+                                                    <option value="inventory">Inventory Report</option>
+                                                    <option value="users">User Activity Report</option>
+                                                </select>
+                                            </div>
+                                            <!-- Category Filter (optional) -->
+                                            {% comment %} <div class="col-md-3">
+                                                <label for="category">Category:</label>
+                                                <select id="category" name="category" class="form-control">
+                                                    <option value="">All Categories</option>
+                                                    <option value="electronics">Electronics</option>
+                                                    <option value="fashion">Fashion</option>
+                                                    <option value="home_appliances">Home Appliances</option>
+                                                    <option value="books">Books</option>
+                                                    <!-- Add more categories here -->
+                                                </select>
+                                            </div> {% endcomment %}
+                                        </div>
+                                        <div class="row mt-3">
+                                            <div class="col-md-12 text-center">
+                                                <button type="submit" class="btn btn-primary">Generate Report</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Report Results Section -->
+                    
+<!-- Report Results Section -->
+{% if report %}
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                {{ report.title }} - From {{ report.start_date }} to {{ report.end_date }}
+            </div>
+            <div class="card-body1">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>{{ report.header1 }}</th>
+                                <th>{{ report.header2 }}</th>
+                                <th>{{ report.header3 }}</th>
+                                <th>{{ report.header4 }}</th>
+                                <th>{{ report.header5 }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in report.data %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    {% if item.order_id__order_id %}
+                                    {{ item.order_id__order_id }}
+                                    {% elif item.username__firstname %}
+                                    {{ item.username__firstname }}
+                                    {% elif item.product_name %}
+                                    {{ item.product_name }}
+                                    {% elif item.username %}
+                                    {{ item.username }}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if item.product_id__product_name %}
+                                    {{ item.product_id__product_name}}
+                                    {% elif item.username__firstname %}
+                                    {{ item.username__firstname }}
+                                    {% elif item.brand_id__brand_name %}
+                                    {{ item.brand_id__brand_name }}
+                                    {% elif item.firstname %}
+                                    {{ item.firstname }}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if item.total_quantity %}
+                                    {{ item.total_quantity }}
+                                    {% elif item.order_amount %}
+                                    {{ item.order_amount }}
+                                    {% elif item.product_quantity_on_hand %}
+                                    {{ item.product_quantity_on_hand }}
+                                    {% elif item.lastname %}
+                                    {{ item.lastname }}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if item.total_price %}
+                                    {{ item.total_price }}
+                                    {% elif item.delivery_status %}
+                                    {{ item.delivery_status }}
+                                    {% elif item.sub_cat_id__cat_name %}
+                                    {{ item.sub_cat_id__cat_name }}
+                                    {% elif item.useremail %}
+                                    {{ item.useremail }}
+                                    {% endif %}
+                                </td>
+                                {% load custom_filters %}
+                                <td>
+                                    {% if item.total_quantity|multiply:item.total_price %}
+                                    {{ item.total_quantity|multiply:item.total_price }}
+                                    {% elif item.payment_id__payment_mode %}
+                                    {{ item.payment_id__payment_mode }}
+                                    {% elif item.product_price %}
+                                    {{ item.product_price }}
+                                    {% elif item.total_orders %}
+                                    {{ item.total_orders }}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center">No data available for the selected criteria.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <!-- Print Button -->
+                <button class="btn btn-secondary" onclick="printReport()">Print Report</button>
+                <!-- View PDF Button -->
+                <button class="btn btn-secondary" onclick="">View PDF</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+                </div>
+                {% include 'admin_footer.html' %}
+            </div>
+
+        </div>
+    </div>
+    <script>
+        function printReport() {
+            // Get the contents of the report table dynamically
+            var reportContent = document.querySelector('.card-body1').innerHTML;
+            var reportType = document.querySelector('.card-header').innerHTML;
+            
+            // Prepare the print window
+            var printWindow = window.open('', '', 'height=500,width=800');
+            
+            // Write HTML content for the print window
+            printWindow.document.write('<html><head><title>Report</title>');
+            printWindow.document.write('<style>');
+            
+            // Adding custom styles for print layout
+            printWindow.document.write(`
+                body { font-family: "DejaVu Sans", Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+                .invoice-container { max-width: 800px; margin: auto; padding: 20px; background: #fff; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); }
+                .header { text-align: center; padding-bottom: 20px; border-bottom: 2px solid #ddd; }
+                .header img { max-width: 150px; max-height: 60px; width: auto; height: auto; }
+                .header h2 { margin: 5px 0; color: #333; }
+                .invoice-details { padding: 20px 0; }
+                .invoice-details table { width: 100%; border-collapse: collapse; }
+                .invoice-details th, .invoice-details td { padding: 8px; border-bottom: 1px solid #ddd; }
+                .footer { text-align: center; font-size: 14px; margin-top: 20px; color: #666; }
+                .total-section { text-align: right; margin-top: 20px; }
+                
+                /* Additional styles for the report title and date range */
+                .report-header {
+                    text-align: center;
+                    font-size: 24px;
+                    font-weight: bold;
+                    color: #2e3a59;
+                    margin-bottom: 20px;
+                }
+                .report-dates {
+                    text-align: center;
+                    font-size: 18px;
+                    font-weight: normal;
+                    color: #34495e;
+                    margin-bottom: 20px;
+                }
+            `);
+            
+            // Closing the style tag
+            printWindow.document.write('</style>');
+            
+            // Write the header for the invoice-like report
+            printWindow.document.write('<div class="invoice-container">');
+            printWindow.document.write('<div class="header">');
+           
+            printWindow.document.write('<h2>SHREE LAXMI WATCH CO.</h2>');
+            printWindow.document.write('<p>Shop 105, Vimal Park Society, Rajendra Park Rd, Arbudanagar, Odhav, Ahmedabad, Gujarat 382415 | Phone: +91 99797 74933</p>');
+            printWindow.document.write('</div>');
+            
+            // Add the report title and date range with new styles
+            printWindow.document.write('<div class="report-header">');
+            printWindow.document.write('{{ report.title }}');
+            printWindow.document.write('</div>');
+            
+            printWindow.document.write('<div class="report-dates">');
+            printWindow.document.write('From: {{ report.start_date }} To: {{ report.end_date }}');
+            printWindow.document.write('</div>');
+            
+            // Add the report content dynamically
+            printWindow.document.write('<div class="invoice-details">');
+            printWindow.document.write(reportContent);
+            printWindow.document.write('</div>');
+            
+            // Add footer and close the print window
+            printWindow.document.write('<div class="footer"><p>Thank you for using SHREE LAXMI WATCH CO.</p></div>');
+            
+            // Finish the document and trigger printing
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        
+        
+    </script>
+    
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice - {{ order.order_id }}</title>
+    <style>
+        @font-face {
+            font-family: "DejaVu Sans";
+            src: url('https://cdnjs.cloudflare.com/ajax/libs/dejavu/2.37/ttf/DejaVuSans.ttf') format('truetype');
+        }
+       
+        body {
+            font-family: "DejaVu Sans" ,Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .invoice-container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        .header img {
+            max-width: 150px; /* Adjust the width */
+            max-height: 60px; /* Adjust the height */
+            width: auto;
+            height: auto;
+        }
+        .header h2 {
+            margin: 5px 0;
+            color: #333;
+        }
+        .invoice-details {
+            padding: 20px 0;
+        }
+        .invoice-details table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .invoice-details th, .invoice-details td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        .total-section {
+            text-align: right;
+            margin-top: 20px;
+        }
+        .qr-code {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .qr-code img {
+            width: 150px;
+        }
+        .footer {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 20px;
+            color: #666;
+        }
+        .btn-print {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .btn-print button {
+            background: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-print button:hover {
+            background: #0056b3;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="invoice-container">
+        <!-- Invoice Header -->
+        <div class="header">
+            <img src="http://127.0.0.1:8000/static/img/logo.jpg" alt="Shree Laxmi Watch Co. Logo" width="150" height="60">
+            <h2>SHREE LAXMI WATCH CO.</h2>
+            <p>Shop 105, Vimal Park Society, Rajendra Park Rd, Arbudanagar, Odhav, Ahmedabad, Gujarat 382415 | Phone: +91 99797 74933</p>
+        </div>
+
+        <!-- Invoice Details -->
+        <div class="invoice-details">
+            <table>
+                <tr>
+                    <th>Invoice No:</th>
+                    <td>#{{ order.order_id }}</td>
+                </tr>
+                <tr>
+                    <th>Invoice Date:</th>
+                    <td>{{ order.order_date_time|date:"d M Y" }}</td>
+                </tr>
+                <tr>
+                    <th>Customer Name:</th>
+                    <td>{{ order.username.firstname }} {{ order.username.lastname }}</td>
+                </tr>
+                <tr>
+                    <th>Customer Phone:</th>
+                    <td>{{ order.username.userphone }}</td>
+                </tr>
+            </table>
+        </div>
+        {% load custom_filters %}
+        <!-- Product Table -->
+        <table class="invoice-details">
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Price (Rupees.)</th>
+                <th>Total (Rupees.)</th>
+            </tr>
+            {% for item in order_details %}
+            <tr>
+                <td>{{ item.product_id.product_name }}</td>
+                <td>{{ item.qty }}</td>
+                <td>{{ item.price }}</td>
+                <td>{{ item.qty|multiply:item.price }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!-- Total Section -->
+        <div class="total-section">
+            <p><strong>Subtotal: ₹{{ order.order_amount }}</strong></p>
+            <!-- If GST and subtotal are in the models, add them as follows -->
+            
+            <h3>Total: (Rupees. ){{ order.order_amount }}</h3>
+        </div>
+
+        <!-- QR Code for Payment -->
+        <div class="qr-code">
+            <p>Scan to Pay</p>
+            <img src="http://127.0.0.1:8000/static/img/qr.png" alt="Shree Laxmi Watch Co. Logo" width="150" height="170">
+            <img src="" alt="QR Code"> <!-- Dynamic QR Code -->
+        </div>
+
+        
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Thank you for shopping with <strong>SHREE LAXMI WATCH CO.</strong></p>
+        </div>
+    </div>
+
+</body>
+</html>

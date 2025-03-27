@@ -1,0 +1,161 @@
+{% extends "navbar.html" %}
+{% block navbar %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>FAQs - Laxmi Watches</title>
+
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">  
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        section {
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        h2 {
+            color: #007BFF;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+        }
+
+        .faq-item h3 {
+            margin: 0;
+            color: #555;
+        }
+
+        .faq-item p {
+            margin-top: 5px;
+            color: #666;
+        }
+
+        .faq-item ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Laxmi Watches - FAQs</h1>
+    </header>
+
+    <section>
+
+        <div class="faq-item">
+            <h3>1. What types of watches do you sell?</h3>
+            <p>We offer a wide range of watches, including:</p>
+            <ul>
+                <li>Smartwatches</li>
+                <li>Steel Watches</li>
+                <li>Leather Watches</li>
+                <li>Analog Watches</li>
+                <li>Digital Watches</li>
+            </ul>
+        </div>
+
+        <div class="faq-item">
+            <h3>2. How do I know which watch fits me?</h3>
+            <p>Each product page provides detailed specifications, including the watch's size, case diameter, and strap length. You can also refer to our sizing guide for a better fit.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>3. Do you offer gift cards?</h3>
+            <p>Yes, we offer gift cards that you can purchase and redeem on our website. You can choose the amount and send them to your loved ones.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>4. Can I sign up for notifications about new arrivals and sales?</h3>
+            <p>Yes! You can subscribe to our newsletter for updates on new products, upcoming sales, and special offers. Just enter your email address in the newsletter section at the bottom of our homepage.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>5. How do I leave a review for a product?</h3>
+            <p>To leave a review:</p>
+            <ul>
+                <li>Go to the product page of the item you purchased.</li>
+                <li>Scroll down to the reviews section.</li>
+                <li>Click on "Write a Review" and share your feedback along with a rating.</li>
+            </ul>
+        </div>
+
+        <div class="faq-item">
+            <h3>6. What if I forgot my password?</h3>
+            <p>If you forget your password, click on the "Forgot Password" link on the login page. Enter your email address, and we will send you instructions to reset your password.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>7. How do I change my shipping address?</h3>
+            <p>To change your shipping address, log in to your account and go to your profile. You can update your shipping address there. If the order is already processed, please contact customer support immediately.</p>
+        </div>
+    </section>
+    <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+    {% include "footer.html" %}
+    {% block footer %}{% endblock footer %}
+    
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    
+    <!-- Template Javascript -->
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>
+{% endblock navbar %}

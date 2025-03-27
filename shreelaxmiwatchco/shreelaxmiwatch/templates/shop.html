@@ -1,0 +1,383 @@
+{% extends "navbar.html" %}
+{% block navbar %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>MultiShop - Online Shop Website Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">  
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+   
+
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Topbar Start -->
+    
+    <!-- Breadcrumb Start -->
+    <div class="container-fluid">
+        <div class="row px-xl-5">
+            <div class="col-12">
+                <nav class="breadcrumb bg-light mb-30">
+                    <a class="breadcrumb-item text-dark" href={% url "index" %}>Home</a>
+                    <a class="breadcrumb-item text-dark" href="#">Shop</a>
+                    <span class="breadcrumb-item active">Shop List</span>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb End -->
+
+
+    <!-- Shop Start -->
+    <div class="container-fluid">
+        <div class="row px-xl-5">
+            <!-- Shop Sidebar Start -->
+            <div class="col-lg-3 col-md-4">
+                
+              
+                {% load custom_filters %}
+
+                <h5 class="section-title position-relative text-uppercase mb-3">
+                    <span class="bg-secondary pr-3">Filter by Price</span>
+                </h5>
+                
+                <div class="bg-light p-4 mb-30">
+                    <form id="priceFilterForm">
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input price-checkbox" checked id="price-all" value="all">
+                            <label class="custom-control-label" for="price-all">All Price</label>
+                            <span class="badge border font-weight-normal"></span>
+                        </div>
+                
+                      
+                        {% for range, count in price_ranges.items %}
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input price-checkbox" id="price-{{ forloop.counter }}" value="{{ range }}">
+                            <label class="custom-control-label" for="price-{{ forloop.counter }}">
+                                &#8377;{{ range}}
+                            </label>
+                           
+                        </div>
+                        {% endfor %}
+                    </form>
+                </div>
+                
+                  
+                
+                <h5 class="section-title position-relative text-uppercase mb-3">
+                    <span class="bg-secondary pr-3">Filter by Dial Color</span>
+                </h5>
+                <div class="bg-light p-4 mb-30">
+                    <form id="dial-color-filter-form">
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input dial-color-checkbox" checked id="dial-color-all" value="all">
+                            <label class="custom-control-label" for="dial-color-all">All Dial Colors</label>
+                        </div>
+                        {% for color in dial_colors %}
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input dial-color-checkbox" id="dial-color-{{ color }}" value="{{ color }}">
+                            <label class="custom-control-label" for="dial-color-{{ color }}">{{ color }}</label>
+                        </div>
+                        {% endfor %}
+                    </form>
+                </div>
+
+               
+                <h5 class="section-title position-relative text-uppercase mb-3">
+                    <span class="bg-secondary pr-3">Filter by Belt Color</span>
+                </h5>
+                <div class="bg-light p-4 mb-30">
+                    <form id="belt-color-filter-form">
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input belt-color-checkbox" checked id="belt-color-all" value="all">
+                            <label class="custom-control-label" for="belt-color-all">All Belt Colors</label>
+                        </div>
+                        {% for color in belt_colors %}
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input belt-color-checkbox" id="belt-color-{{ color }}" value="{{ color }}">
+                            <label class="custom-control-label" for="belt-color-{{ color }}">{{ color }}</label>
+                        </div>
+                        {% endfor %}
+                    </form>
+                </div>
+
+                
+            </div>
+            
+            <div class="col-lg-9 col-md-8">
+                <div id="product-container" class="row pb-3">
+                    <div class="col-12 pb-1">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div>
+                                <button class="btn btn-sm btn-light"><i class="fa fa-th-large"></i></button>
+                                <button class="btn btn-sm btn-light ml-2"><i class="fa fa-bars"></i></button>
+                            </div>
+                            <div class="ml-2">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-light dropdown-toggle" data-toggle="dropdown">Sorting</button>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <a class="dropdown-item" href="?sort=latest">Latest</a>
+                                        <a class="dropdown-item" href="?sort=popularity">Popularity</a>
+                                        <a class="dropdown-item" href="?sort=best_rating">Best Rating</a>
+                                    </div>
+                                </div>
+                            
+                                <!-- <div class="btn-group ml-2">
+                                    <button type="button" class="btn btn-sm btn-light dropdown-toggle" data-toggle="dropdown">Showing</button>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <a class="dropdown-item" href="?show=10">10</a>
+                                        <a class="dropdown-item" href="?show=20">20</a>
+                                        <a class="dropdown-item" href="?show=30">30</a>
+                                    </div>
+                                </div> -->
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <!-- <div id="product-container"> -->
+                        {% for i in prodata %}
+                        <div class="col-lg-4 col-md-6 col-sm-6 pb-1"> 
+                            <div class="product-item bg-light mb-4">
+                              
+                                <div class="product-img position-relative overflow-hidden">
+                                    <div id="carousel-{{ i.id }}" class="carousel slide" data-bs-ride="carousel">
+                                        <div class="carousel-inner">
+                                            {% for image in i.images.all %}
+                                                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                                    <img class="img-fluid w-100" src="{{ image.image_path.url }}" alt="Image for {{ i.product_name }}">
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    
+                                    
+                                    <div class="product-action">
+                                        <a class="btn btn-outline-dark btn-square" href="{% url 'add_to_cart' i.product_id %}"><i class="fa fa-shopping-cart"></i></a>
+                                        <a class="btn btn-outline-dark btn-square" href="{% url 'add_to_wishlist' i.product_id %}"><i class="far fa-heart"></i></a>
+                                        <a class="btn btn-outline-dark btn-square" href=""><i class="fa fa-sync-alt"></i></a>
+                                        <a class="btn btn-outline-dark btn-square" href="{% url 'detail' i.product_id %}"><i class="fa fa-search"></i></a>
+                                    </div>
+                                
+                                    <!-- Product Name and Price -->
+                                    <div class="text-center py-4 flex-grow-1">
+                                        <a class="h6 text-decoration-none text-truncate" href="">{{ i.product_name }}</a>
+                                        <div class="d-flex align-items-center justify-content-center mt-2">
+                                            {% if i.discounted_price %}
+                                                <h5 class="text-success">&#8377;{{ i.discounted_price }}</h5>
+                                                <h6 class="text-muted ml-2"><del>&#8377;{{ i.product_price }}</del></h6>
+                                            {% else %}
+                                                <h5>&#8377;{{ i.product_price }}</h5>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <!-- Product Ratings -->
+                                        <div class="d-flex align-items-center justify-content-center mb-1">
+                                            <div class="text-primary mr-2">
+                                                {% for star in i.full_star_list %}
+                                                    <i class="fas fa-star"></i>
+                                                {% endfor %}
+                                                {% for star in i.half_star_list %}
+                                                    <i class="fas fa-star-half-alt"></i>
+                                                {% endfor %}
+                                                {% for star in i.empty_star_list %}
+                                                    <i class="far fa-star"></i>
+                                                {% endfor %}
+                                            </div>
+                                            <small>({{ i.total_reviews }} Reviews)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    <!-- </div> -->
+                                        
+                    <div class="col-12">
+                        <!-- <nav>
+                          <ul class="pagination justify-content-center">
+                            <li class="page-item disabled"><a class="page-link" href="#">Previous</span></a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                          </ul>
+                        </nav> -->
+                    </div>
+                </div>
+            </div>
+            <!-- Shop Product End -->
+        </div>
+    </div>
+    <!-- Shop End -->
+
+    {% include "footer.html" %}
+    {% block footer %}{% endblock footer %}
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    
+    <!-- Template Javascript -->
+    <script src="{% static 'js/main.js' %}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const priceCheckboxes = document.querySelectorAll(".price-checkbox");
+            const dialColorCheckboxes = document.querySelectorAll(".dial-color-checkbox");
+            const beltColorCheckboxes = document.querySelectorAll(".belt-color-checkbox");
+    
+            priceCheckboxes.forEach(checkbox => checkbox.addEventListener("change", filterProducts));
+            dialColorCheckboxes.forEach(checkbox => checkbox.addEventListener("change", filterProducts));
+            beltColorCheckboxes.forEach(checkbox => checkbox.addEventListener("change", filterProducts));
+    
+            function filterProducts() {
+                let selectedPrices = [];
+                let selectedDialColors = [];
+                let selectedBeltColors = [];
+                
+    
+                // Collect selected price filters
+                priceCheckboxes.forEach(checkbox => {
+                    if (checkbox.checked) {
+                        selectedPrices.push(checkbox.value);
+                    }
+                });
+    
+                // Collect selected dial color filters
+                dialColorCheckboxes.forEach(checkbox => {
+                    if (checkbox.checked) {
+                        selectedDialColors.push(checkbox.value);
+                    }
+                });
+    
+                // Collect selected belt color filters
+                beltColorCheckboxes.forEach(checkbox => {
+                    if (checkbox.checked) {
+                        selectedBeltColors.push(checkbox.value);
+                    }
+                });
+    
+                // Send AJAX request to filter products
+                fetch("{% url 'filter_products' %}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": getCSRFToken(),
+                    },
+                    body: JSON.stringify({ 
+                        prices: selectedPrices, 
+                        dial_colors: selectedDialColors, 
+                        belt_colors: selectedBeltColors,
+                       
+                    }),
+                })
+                .then(response => response.json())
+                .then(data => {
+                    updateProductList(data.products);
+                })
+                .catch(error => console.error("Error:", error));
+            }
+    
+            function updateProductList(products) {
+    const productContainer = document.getElementById("product-container");
+    productContainer.innerHTML = ""; // Clear previous products
+
+    if (products.length > 0) {
+        console.log(products);
+        products.forEach(product => {
+            let productHTML = `
+                <div class="col-lg-4 col-md-6 col-sm-6 pb-1">
+                    <div class="product-item bg-light mb-4">
+                        <div class="product-img position-relative overflow-hidden">
+                            <div id="carousel-${product.product_id}" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    ${product.image_url ? `
+                                        <div class="carousel-item active">
+                                            <img class="img-fluid w-100" src="${product.image_url}" alt="${product.product_name}">
+                                        </div>
+                                    ` : `
+                                        <div class="carousel-item active">
+                                            <img class="img-fluid w-100" src="/static/images/default.jpg" alt="${product.product_name}">
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+                        
+                        <div class="text-center py-4 flex-grow-1">
+                            <a class="h6 text-decoration-none text-truncate" href="${product.detail_url}">${product.product_name}</a>
+                            <div class="d-flex align-items-center justify-content-center mt-2">
+                                ${product.discounted_price ? `
+                                    <h5 class="text-success">&#8377;${product.discounted_price}</h5>
+                                    <h6 class="text-muted ml-2"><del>&#8377;${product.product_price}</del></h6>
+                                ` : `
+                                    <h5>&#8377;${product.product_price}</h5>
+                                `}
+                            </div>
+                            <div class="d-flex align-items-center justify-content-center mb-1">
+                                <div class="text-primary mr-2">
+                                    ${product.full_star_list.map(star => `<i class="fas fa-star"></i>`).join('')}
+                                    ${product.half_star_list.map(star => `<i class="fas fa-star-half-alt"></i>`).join('')}
+                                    ${product.empty_star_list.map(star => `<i class="far fa-star"></i>`).join('')}
+                                </div>
+                                <small>(${product.total_reviews || 0} Reviews)</small>
+                            </div>
+                        </div>
+                        <div class="product-action">
+                            <a class="btn btn-outline-dark btn-square" href="${product.add_to_cart_url}"><i class="fa fa-shopping-cart"></i></a>
+                            <a class="btn btn-outline-dark btn-square" href="${product.add_to_wishlist_url}"><i class="far fa-heart"></i></a>
+                            <a class="btn btn-outline-dark btn-square" href="${product.detail_url}"><i class="fa fa-search"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+
+            // Add the product card to the container only once
+            productContainer.innerHTML += productHTML;
+        });
+    } else {
+        productContainer.innerHTML = "<p>No products found matching your filter criteria.</p>";
+    }
+}
+
+    
+            function getCSRFToken() {
+                return document.cookie.split("; ").find(row => row.startsWith("csrftoken="))?.split("=")[1];
+            }
+        });
+    </script>
+    
+              
+</body>
+
+</html>
+{% endblock navbar %}

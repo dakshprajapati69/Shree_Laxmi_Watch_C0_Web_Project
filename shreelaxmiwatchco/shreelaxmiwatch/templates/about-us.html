@@ -1,0 +1,131 @@
+
+{% extends "navbar.html" %}
+{% block navbar %}
+{% load static %}
+    
+    <!DOCTYPE html>
+    <html lang="en">
+    
+    <head>
+        <title>About Us - Laxmi Watches</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="Free HTML Templates" name="keywords">
+        <meta content="Free HTML Templates" name="description">
+    
+        <!-- Favicon -->
+        <link href="img/favicon.ico" rel="icon">
+    
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">  
+    
+        <!-- Font Awesome -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    
+        <!-- Libraries Stylesheet -->
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="{% static 'css/style.css' %}" rel="stylesheet">
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 0;
+                background-color: #f4f4f4;
+            }
+    
+            header {
+                background-color: #333;
+                color: white;
+                padding: 10px 0;
+                text-align: center;
+            }
+    
+            section {
+                padding: 20px;
+            }
+    
+            h1 {
+                color: #333;
+            }
+    
+            h2 {
+                color: #007BFF;
+            }
+    
+            .help-item {
+                margin-bottom: 15px;
+            }
+    
+            .help-item h3 {
+                margin: 0;
+                color: #555;
+            }
+    
+            .help-item p {
+                margin-top: 5px;
+                color: #666;
+            }
+    
+            .help-item ul {
+                list-style-type: disc;
+                margin-left: 20px;
+            }
+    
+            footer {
+                background-color: #333;
+                color: white;
+                padding: 10px 0;
+                text-align: center;
+                position: relative;
+                bottom: 0;
+                width: 100%;
+            }
+        </style>
+    </head>
+    
+    <body>
+    
+        
+    <header>
+        <h1>Laxmi Watches - About Us</h1>
+    </header>
+
+    <section>
+        <h2>Our Story</h2>
+        <p>At Laxmi Watches, we are passionate about providing high-quality timepieces that combine style, functionality, and precision. Established with a vision to deliver exceptional watches, we offer a wide range of styles to suit every occasion and personality.</p>
+        <p>We believe that a watch is not just a timekeeper; it’s a statement. Whether you are looking for a luxurious watch to mark a special occasion or a smart watch to keep you connected, we have the perfect timepiece for you. Our team works tirelessly to source the best designs and technology to bring you the finest watches available.</p>
+        <p>We are committed to providing our customers with the best shopping experience possible, offering easy navigation, secure payments, and prompt customer support. At Laxmi Watches, we don’t just sell watches; we deliver lasting memories.</p>
+
+        <h2>Our Mission</h2>
+        <p>Our mission is to offer our customers timepieces that not only represent the latest trends but also stand the test of time in durability and craftsmanship. We aim to make luxury watches accessible to everyone, with a range of options at various price points without compromising on quality.</p>
+
+        <h2>Our Values</h2>
+        <ul>
+            <li><strong>Quality:</strong> We only offer products that meet the highest standards of quality.</li>
+            <li><strong>Customer Satisfaction:</strong> Your satisfaction is our top priority, and we are here to ensure you have the best experience.</li>
+            <li><strong>Innovation:</strong> We are always looking for new ways to improve our products and services.</li>
+            <li><strong>Integrity:</strong> We believe in honesty and transparency in everything we do.</li>
+        </ul>
+
+        
+    </section>
+    <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+       <!-- Footer Start -->
+       {% include "footer.html" %}
+       {% block footer %}{% endblock footer %}
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    
+    <!-- Template Javascript -->
+    <script src="{% static 'js/main.js' %}"></script>
+    </body>
+    
+    </html>
+{% endblock navbar %}

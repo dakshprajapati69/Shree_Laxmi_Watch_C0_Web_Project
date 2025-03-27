@@ -1,0 +1,363 @@
+{% extends "navbar.html" %}
+{% block navbar %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Shree Laxmi Watch Co. - Profile</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <style>
+        /* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Profile Page Styles */
+.profile-page {
+    width: 100%;
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav a {
+    color: #333;
+    font-weight: bold;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-info img.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.user-info h2 {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.user-info p {
+    font-size: 16px;
+    color: #777;
+}
+
+/* Profile Content */
+.profile-content {
+    margin-top: 30px;
+}
+
+section {
+    background-color: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+section h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+button[type="submit"] {
+    width: 100%;
+}
+
+.address {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.address p {
+    font-size: 16px;
+    color: #555;
+}
+
+.address button {
+    background-color: #ff9800;
+}
+
+section .order-item {
+    background-color: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.order-item p {
+    margin-bottom: 5px;
+}
+
+section .wishlist-item {
+    background-color: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+section .reviews p {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background-color: #333;
+    color: white;
+    margin-top: 40px;
+}
+
+.footer a {
+    color: white;
+    font-size: 14px;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.social-media {
+    display: flex;
+    gap: 10px;
+}
+
+.social-media a {
+    color: white;
+}
+
+.social-media a:hover {
+    color: #4CAF50;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav {
+        margin-bottom: 20px;
+        justify-content: center;
+    }
+
+    .user-info {
+        justify-content: center;
+        margin-top: 15px;
+    }
+
+    .profile-content {
+        margin-top: 20px;
+    }
+
+    section h3 {
+        font-size: 18px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+        font-size: 14px;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .social-media {
+        justify-content: center;
+        margin-top: 10px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+    <!-- Profile Page Start -->
+    <div class="profile-page">
+        {% if messages %}
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col">
+                {% for message in messages %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>Note:</strong> {{ message }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+        <main class="profile-content">
+            <!-- Personal Information Section -->
+            <section class="personal-info">
+                <h3>Personal Information</h3>
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <label for="firstname">First Name:</label>
+                    <input type="text" name="firstname" value="{{ user.firstname }}" required><br>
+            
+                    <label for="lastname">Last Name:</label>
+                    <input type="text" name="lastname" value="{{ user.lastname }}" required><br>
+            
+                    <label for="useremail">Email:</label>
+                    <input type="email" name="useremail" value="{{ user.useremail }}" required><br>
+            
+                    <label for="userphone">Phone Number:</label>
+                    <input type="text" name="userphone" value="{{ user.userphone }}" required><br>
+            
+                    <label for="address">Address:</label>
+                    <input type="text" name="address" value="{{ user.address }}" required><br>
+            
+                    <button type="submit">Save Changes</button>
+                </form>
+            </section>
+            
+            <section class="address-info">
+                <h3>Address Information</h3>
+                <p><strong>Area:</strong> {{ area.area_name }}</p>
+                <p><strong>City:</strong> {{ city.city_name }}</p>
+                <p><strong>State:</strong> {{ state.state_name }}</p>
+            </section>
+            
+            <section class="order-history">
+                <h3>Order History</h3>
+                {% for order in user_orders %}
+                <div class="order-item">
+                    <p>Order #{{ order.order_id }}</p>
+                    <p>Date: {{ order.order_date_time }}</p>
+                    <p>Status: {{ order.delivery_status }}</p>
+                    <button>Track Order</button>
+                </div>
+                {% empty %}
+                <p>You have no orders yet.</p>
+                {% endfor %}
+                <button>View All Orders</button>
+            </section>
+            
+            <section class="reviews">
+                <h3>My Reviews</h3>
+                {% for review in user_reviews %}
+                <div class="review-item">
+                    <p><strong>Product:</strong> {{ review.product_id.product_name }}</p>
+                    <p><strong>Rating:</strong> {{ review.rating }} Stars</p>
+                    <p><strong>Feedback:</strong> {{ review.feedback }}</p>
+                </div>
+                {% empty %}
+                <p>You have not reviewed any products yet.</p>
+                {% endfor %}
+                <button>View All Reviews</button>
+            </section>
+            
+        </main>
+    </div>
+    {% include "footer.html" %}
+    {% block footer %}{% endblock footer %}
+    <!-- Profile Page End -->
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>
+{% endblock navbar %}

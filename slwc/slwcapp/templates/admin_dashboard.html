@@ -1,0 +1,165 @@
+{% extends "navbar_admin.html" %}
+{% block navbar_admin %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Admin Dashboard - Shree Laxmi Watch Co.</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Admin Dashboard" name="keywords">
+    <meta content="Admin Panel for Shree Laxmi Watch Co." name="description">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Sidebar Start -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Shree Laxmi Watch Co. Admin</h3>
+        </div>
+        <div class="sidebar-menu">
+            <ul>
+                <li><a href="{% url 'admin_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="{% url 'products' %}"><i class="fas fa-cogs"></i> Manage Products</a></li>
+                <li><a href="{% url 'categories' %}"><i class="fas fa-tags"></i> Manage Categories</a></li>
+                <li><a href="{% url 'brands' %}"><i class="fas fa-cogs"></i> Manage Brands</a></li>
+                <li><a href="{% url 'subcategories' %}"><i class="fas fa-cogs"></i> Manage Subcategories</a></li>
+                <li><a href="{% url 'offers' %}"><i class="fas fa-cogs"></i> Manage Offers</a></li>
+                <li><a href="{% url 'orders' %}"><i class="fas fa-box"></i> Orders</a></li>
+                <li><a href=""><i class="fas fa-users"></i> Users</a></li>
+                <li><a href=""><i class="fas fa-cogs"></i> Settings</a></li>
+                <li><a href=""><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+    </div>
+    <!-- Sidebar End -->
+
+    <!-- Main Content Start -->
+    <div class="main-content">
+        <div class="container-fluid pt-5">
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <h1>Welcome, Admin!</h1>
+                    <p>Here is an overview of your store's key statistics.</p>
+                </div>
+            </div>
+
+            <!-- Stats Cards Start -->
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Products</h5>
+                            <p class="card-text">{{ total_products }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Orders</h5>
+                            <p class="card-text">{{ total_orders }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Categories</h5>
+                            <p class="card-text">{{ total_categories }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card bg-danger text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Users</h5>
+                            <p class="card-text">{{ total_users }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Stats Cards End -->
+
+            <!-- Quick Actions Start -->
+            <div class="row">
+                <div class="col-lg-3 mb-4">
+                    <div class="quick-action-card">
+                        <h5>Add New Product</h5>
+                        <p>Add a new product to your store.</p>
+                        <a href="{% url 'add_or_edit_product' %}" class="btn btn-primary">Add Product</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <div class="quick-action-card">
+                        <h5>Add New Category</h5>
+                        <p>Add a new category to your store.</p>
+                        <a href="{% url 'add_or_edit_category' %}" class="btn btn-primary">Add Category</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <div class="quick-action-card">
+                        <h5>Add New Brand</h5>
+                        <p>Add a new brand to your store.</p>
+                        <a href="{% url 'add_or_edit_brand' %}" class="btn btn-primary">Add Brand</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <div class="quick-action-card">
+                        <h5>Add New Subcategory</h5>
+                        <p>Add a new subcategory to your store.</p>
+                        <a href="{% url 'add_or_edit_subcategory' %}" class="btn btn-primary">Add Subcategory</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <div class="quick-action-card">
+                        <h5>Add New Offer</h5>
+                        <p>Add a new offer to your store.</p>
+                        <a href="{% url 'add_or_edit_offer' %}" class="btn btn-primary">Add Offer</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Quick Actions End -->
+
+        </div>
+    </div>
+    <!-- Main Content End -->
+
+    <!-- Footer Start -->
+    <div class="footer bg-dark text-white text-center py-4">
+        <p>&copy; 2024 Shree Laxmi Watch Co. All Rights Reserved. Designed by Your Company.</p>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Back to Top Button -->
+    <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Admin Panel JavaScript -->
+    <script src="{% static 'js/admin_dashboard.js' %}"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+{% endblock %}

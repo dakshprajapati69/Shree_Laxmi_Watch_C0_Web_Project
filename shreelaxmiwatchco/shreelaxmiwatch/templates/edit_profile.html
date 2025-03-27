@@ -1,0 +1,242 @@
+{% extends "navbar.html" %}
+{% block navbar %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Edit Profile - Shree Laxmi Watch Co.</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+    <style>
+        .edit-profile-card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 40px;
+            display: flex;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        /* Left Section (Profile Picture Upload) */
+        .edit-profile-left {
+            width: 35%;
+            text-align: center;
+            padding-right: 30px;
+            border-right: 2px solid #ddd;
+            padding-bottom: 30px;
+        }
+
+        .edit-profile-left img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #ddd;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .edit-profile-left h4 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .edit-profile-left input[type="file"] {
+            display: none;
+        }
+
+        .edit-profile-left label {
+            background-color: #dc3545;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .edit-profile-left label:hover {
+            background-color: #c82333;
+        }
+
+        /* Right Section (Profile Info Form) */
+        .edit-profile-right {
+            width: 65%;
+            padding-left: 30px;
+        }
+
+        .edit-profile-right h4 {
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            border-color: #dc3545;
+            outline: none;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            padding: 12px 25px;
+            background-color: #dc3545;
+            color: white;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #c82333;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .edit-profile-card {
+                flex-direction: column;
+                align-items: center;
+                padding: 20px;
+            }
+
+            .edit-profile-left {
+                width: 100%;
+                margin-bottom: 20px;
+                border-right: none;
+                padding-right: 0;
+            }
+
+            .edit-profile-right {
+                width: 100%;
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Edit Profile Card -->
+        <div class="edit-profile-card">
+            <!-- Left Section (Profile Picture Upload) -->
+            <div class="edit-profile-left">
+                <!-- Display User Profile Picture or Default -->
+                {% if user.profile_picture %}
+                    <img src="{{ user.profile_picture.url }}" alt="Profile Picture">
+                {% else %}
+                    <img src="{% static 'img/default-profile-pic.png' %}" alt="Default Profile Picture">
+                {% endif %}
+            
+                <h4>{{ user.first_name }} {{ user.last_name }}</h4>
+            
+                <!-- Form with enctype for file upload -->
+                <form method="POST" action="{% url 'edit_profile' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <!-- Upload New Picture -->
+                    <label for="profilePicUpload">Upload New Picture</label>
+                    <input type="file" id="profilePicUpload" name="profile_picture" accept="image/*" onchange="previewImage(event)">
+                    
+                    <!-- Preview Image -->
+                    <img id="profilePicPreview" style="display:none; width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-top: 20px;">
+                    
+                    <button type="submit" class="submit-btn">Save Changes</button>
+                </form>
+            </div>
+            <!-- Right Section (Profile Information Form) -->
+            <div class="edit-profile-right">
+                <h4>Edit Profile Information</h4>
+                <form method="POST" action="{% url 'edit_profile' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="first_name">First Name</label>
+                        <input type="text" id="first_name" name="firstname" value="{{ user.firstname }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="last_name">Last Name</label>
+                        <input type="text" id="last_name" name="lastname" value="{{ user.lastname }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="useremail" value="{{ user.useremail }}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="userphone" value="{{ user.userphone }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address" value="{{ user.address }}">
+                    </div>
+
+                    <button type="submit" class="submit-btn">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% include "footer.html" %}
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+
+    <script>
+        // Preview the uploaded profile picture
+        function previewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function() {
+                var output = document.getElementById('profilePicPreview');
+                output.src = reader.result;
+                output.style.display = "block"; // Show the preview image
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+
+</body>
+
+</html>
+
+{% endblock navbar %}

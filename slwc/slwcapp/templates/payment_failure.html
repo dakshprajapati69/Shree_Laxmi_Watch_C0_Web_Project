@@ -1,0 +1,60 @@
+{% extends "navbar.html" %}
+{% block navbar %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Payment Failure - Shree Laxmi Watch Co.</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Payment Failure Page" name="keywords">
+    <meta content="Payment Failure Notification" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar Start -->
+    <!-- Use your existing navbar from 'navbar.html' -->
+    <!-- Navbar End -->
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <h2 class="text-danger">Payment Failed!</h2>
+                <p class="lead">We are sorry, but your payment could not be processed.</p>
+                <div class="alert alert-danger">
+                    <strong>Error:</strong> {{message}}
+                </div>
+                <div class="mt-4">
+                    <a href="{% url 'checkout' %}" class="btn btn-primary">Retry Payment</a>
+                    <a href="{% url 'contact' %}" class="btn btn-secondary">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Start -->
+    <!-- Use your existing footer from 'navbar.html' -->
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+{% endblock navbar %}

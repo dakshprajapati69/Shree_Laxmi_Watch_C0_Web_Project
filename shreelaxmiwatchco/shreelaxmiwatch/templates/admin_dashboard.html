@@ -1,0 +1,572 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Shree Laxmi Watch Co - Admin Dashboard</title>
+
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="{% static 'assets/vendors/feather/feather.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/ti-icons/css/themify-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/css/vendor.bundle.base.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/font-awesome/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/mdi/css/materialdesignicons.min.css' %}">
+    <!-- Plugin css for this page -->
+    <link rel="stylesheet" href="{% static 'assets/vendors/datatables.net-bs5/dataTables.bootstrap5.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/js/select.dataTables.min.css' %}">
+    <!-- inject:css -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- endinject -->
+    <link rel="shortcut icon" href="{% static 'assets/images/favicon.ico' %}" />
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fc;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-header {
+            background-color: #ffffff;
+            border-radius: 15px 15px 0 0;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #2e3a59;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2e3a59;
+        }
+
+        .card-text {
+            font-size: 30px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        .dashboard-header {
+            margin: 30px 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        .row {
+            margin-bottom: 30px;
+        }
+
+        .footer {
+            background-color: #f1f1f1;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            color: #7f8c8d;
+            border-top: 1px solid #ddd;
+            margin-top: 30px;
+        }
+
+        .btn-dashboard {
+            background-color: #009688;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            padding: 10px;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-dashboard:hover {
+            background-color: #00796b;
+        }
+
+        /* Chart Styles */
+        .chart-container {
+            margin-bottom: 30px;
+        }
+
+        .table-container {
+            margin-top: 30px;
+        }
+
+        /* Gradient for Line Charts */
+        .line-chart-gradient {
+            background: linear-gradient(45deg, rgba(92, 107, 192, 0.6), rgba(255, 193, 7, 0.6));
+        }
+
+        /* Pie Chart - Hover effect */
+        .chartjs-pie-tooltip {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            font-size: 14px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Style for the legends */
+        .chartjs-legend {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .chartjs-legend-item {
+            margin: 0 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        canvas {
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        canvas:hover {
+            transform: scale(1.05);
+        }
+
+        /* Make the sidebar fixed */
+        .container-fluid.page-body-wrapper {
+            display: flex;
+        }
+
+        .container-fluid.page-body-wrapper .container-scroller {
+            position: fixed;
+            height: 100%;
+            width: 250px;
+            /* Adjust as per your sidebar width */
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        /* Content area should take the remaining space and be scrollable */
+        .main-panel {
+            margin-left: 250px;
+            /* Adjust to match sidebar width */
+            padding: 20px;
+            height: 100vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Optionally, you can also add overflow to the content wrapper if you want scroll */
+        .content-wrapper {
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .table-responsive {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .card-body {
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-scroller">
+        <div class="container-fluid page-body-wrapper" style="display: flex; height: 100vh;">
+            <!-- Sidebar -->
+            {% include 'partials/sidebar.html' %}
+
+            <!-- Content -->
+            <div class="main-panel" style="margin-left: 250px; height: 100vh; overflow-y: auto;">
+                <div class="content-wrapper" style="height: 100%; overflow-y: auto; padding: 20px;">
+                    <div class="dashboard-header">
+                        <span>Welcome to the Admin Dashboard</span>
+                    </div>
+                    {% if messages %}
+                    <div class="alert alert-success">
+                        {% for message in messages %}
+                        <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <!-- Overview Boxes -->
+                    <div class="row">
+
+                        <!-- Total Orders -->
+                        <div class="col-md-3">
+                            <a href="{% url 'orders' %}" style="text-decoration: none;">
+                                <div class="card" style="background-color: #4caf50; color: white;">
+                                    <div class="card-header" style="background-color: #388e3c; color: white;">
+                                        Total Orders
+                                    </div>
+                                    <div class="card-body">
+                                        <h3 class="card-text">{{total_orders}}</h3>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <!-- Total Products -->
+                        <div class="col-md-3">
+                            <a href="{% url 'products' %}" style="text-decoration: none;">
+                                <div class="card" style="background-color: #2196f3; color: white;">
+                                    <div class="card-header" style="background-color: #1976d2; color: white;">
+                                        Total Products
+                                    </div>
+                                    <div class="card-body">
+                                        <h3 class="card-text">{{total_products}}</h3>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        {% load humanize %}
+                        <!-- Total Sales -->
+                        <div class="col-md-3">
+                            <a href="" style="text-decoration: none;">
+                                <div class="card" style="background-color: #f44336; color: white;">
+                                    <div class="card-header" style="background-color: #d32f2f; color: white;">
+                                        Total Sales
+                                    </div>
+                                    <div class="card-body">
+                                        <h3 class="card-text">₹{{ total_sales_inr|intcomma }}</h3>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <!-- Total Users -->
+                        <div class="col-md-3">
+                            <a href="{% url 'user_list' %}" style="text-decoration: none;">
+                                <div class="card" style="background-color: #ff9800; color: white;">
+                                    <div class="card-header" style="background-color: #f57c00; color: white;">
+                                        Total Users
+                                    </div>
+                                    <div class="card-body">
+                                        <h3 class="card-text">{{total_users}}</h3>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                    </div>
+
+                    <!-- Chart Section -->
+                    <div class="row">
+                        <!-- Monthly Sales Chart -->
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    Sales Over Time (Line Chart)
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="salesOverTimeChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    Top Products by Sales (Bar Chart)
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="topProductsSalesChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    Orders by Status (Pie Chart)
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="ordersByStatusChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    Revenue by Payment Method (Pie Chart)
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="revenueByPaymentMethodChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    
+                
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                Recent Orders
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped" id="recentOrdersTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Customer Name</th>
+                                                <th>Status</th>
+                                                <th>Amount</th>
+                                                <th>Order Date</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Loop through recent orders dynamically -->
+                                            {% for order in recent_orders %}
+                                            <tr>
+                                                <td>#{{ order.order_id }}</td>
+                                                <td>{{ order.username.firstname }} {{ order.username.lastname }}</td>  <!-- Showing first and last name -->
+                                                <!-- Loop through the associated order details to get products -->
+                                               
+                                                
+                                                <!-- Display delivery status as badge -->
+                                                <td>
+                                                    <span class="badge 
+                                                        {% if order.delivery_status == 'Completed' %}bg-success
+                                                        {% elif order.delivery_status == 'Pending' %}bg-warning
+                                                        {% elif order.delivery_status == 'Cancelled' %}bg-danger
+                                                        {% else %}bg-secondary
+                                                        {% endif %}
+                                                    ">{{ order.delivery_status }}</span>
+                                                </td>
+                                                <!-- Display order amount -->
+                                                <td>&#8377;{{ order.order_amount }}</td>
+                                                <td>{{ order.order_date_time|date:"Y-m-d" }}</td>
+                                                <td>
+                                                    <!-- Actions (View, Edit, Delete) -->
+                                                    <a href="{% url 'view_order' order.order_id %}" class="btn btn-info btn-sm">View</button>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="7" class="text-center">No recent orders available.</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% include 'admin_footer.html' %}
+               
+
+            </div>
+        </div>
+    </div> 
+    
+   
+    
+    <!-- JavaScript for Charts -->
+    <script>
+        // Sales Over Time (Line Chart)
+        var salesOverTimeChart = new Chart(document.getElementById('salesOverTimeChart'), {
+            type: 'line',
+            data: {
+                labels: ['January', 'February', 'March', 'April', 'May', 'June'],
+                datasets: [{
+                    label: 'Sales (₹)',
+                    data: [150, 200, 250, 300, 350, 400],
+                    borderColor: '#5c6bc0',
+                    backgroundColor: 'rgba(92, 107, 192, 0.3)', 
+                    borderWidth: 3,
+                    pointBackgroundColor: '#5c6bc0',
+                    pointRadius: 5,
+                    pointHoverBackgroundColor: '#ffffff',
+                    pointHoverBorderColor: '#5c6bc0',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        displayColors: false,
+                    },
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            fontColor: '#2e3a59'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            color: '#2e3a59'
+                        }
+                    },
+                    y: {
+                        ticks: {
+                            color: '#2e3a59'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Orders by Status (Pie Chart)
+       // Orders by Status (Pie Chart) with 3D Effects and Tooltip Styling
+var ordersByStatusChart = new Chart(document.getElementById('ordersByStatusChart'), {
+    type: 'pie',
+    data: {
+        labels: ['Completed', 'Pending', 'Cancelled', 'Returned'],
+        datasets: [{
+            label: 'Order Status',
+            data: [300, 100, 50, 50],
+            backgroundColor: ['#66bb6a', '#ff9800', '#f44336', '#009688'],
+            borderColor: ['#fff', '#fff', '#fff', '#fff'],
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            tooltip: {
+                backgroundColor: 'rgba(0,0,0,0.8)',
+                titleColor: '#fff',
+                bodyColor: '#fff',
+                borderRadius: 5,
+                padding: 10,
+                displayColors: false,
+            },
+            legend: {
+                position: 'top',
+                labels: {
+                    fontColor: '#2e3a59'
+                }
+            }
+        }
+    }
+});
+
+
+var topProducts = JSON.parse('{{ top_products|escapejs }}');
+    var topProductsSales = JSON.parse('{{ top_products_sales|escapejs }}');
+    console.log(topProducts);
+
+    // Top Products by Sales (Bar Chart)
+    var topProductsSalesChart = new Chart(document.getElementById('topProductsSalesChart'), {
+        type: 'bar',
+        data: {
+            labels: topProducts,  // Use dynamic products data
+            datasets: [{
+                label: 'Sales (₹)',
+                data: topProductsSales,  // Use dynamic sales data
+                backgroundColor: '#66bb6a',
+                borderColor: '#66bb6a',
+                borderWidth: 2,
+                borderRadius: 5,
+                hoverBackgroundColor: '#558b2f',
+                hoverBorderColor: '#4caf50',
+                hoverBorderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                tooltip: {
+                    backgroundColor: 'rgba(0,0,0,0.8)',
+                    titleColor: '#fff',
+                    bodyColor: '#fff',
+                    displayColors: false,
+                },
+                legend: {
+                    position: 'top',
+                    labels: {
+                        fontColor: '#2e3a59'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        color: '#2e3a59'
+                    }
+                },
+                y: {
+                    ticks: {
+                        color: '#2e3a59',
+                        beginAtZero: true
+                    }
+                }
+            }
+        }
+    });
+
+    // Customer Segmentation (Pie Chart)
+
+
+    // Retrieve the JSON data from the script tags
+    var paymentMethods = JSON.parse('{{ payment_methods_json|escapejs }}');
+    var revenueData = JSON.parse('{{ revenue_by_payment_method_json|escapejs }}');
+
+    console.log(paymentMethods);  // Expected output: ['Razorpay', 'Cash on Delivery']
+    console.log(revenueData);  // Should log: [1000, 500]
+
+
+    var revenueByPaymentMethodChart = new Chart(document.getElementById('revenueByPaymentMethodChart'), {
+        type: 'pie',
+        data: {
+            labels: paymentMethods,  // Dynamic payment methods (Online and COD)
+            datasets: [{
+                label: 'Revenue by Payment Method',
+                data: revenueData,  // Dynamic revenue data (Online and COD)
+                backgroundColor: ['#ff7043', '#42a5f5'],  // Customize colors for Online and COD
+                borderColor: ['#fff', '#fff'],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                tooltip: {
+                    backgroundColor: 'rgba(0,0,0,0.8)',
+                    titleColor: '#fff',
+                    bodyColor: '#fff',
+                    borderRadius: 5,
+                    padding: 10,
+                    displayColors: false,
+                },
+                legend: {
+                    position: 'top',
+                    labels: {
+                        fontColor: '#2e3a59'
+                    }
+                }
+            }
+        }
+    });
+    </script>
+</body>
+
+</html>

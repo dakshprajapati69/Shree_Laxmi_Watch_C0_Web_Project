@@ -1,0 +1,273 @@
+{% extends "navbar.html" %}
+{% block navbar %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>SLWC - Shopping Cart</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">  
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Breadcrumb Start -->
+    <div class="container-fluid">
+        <div class="row px-xl-5">
+            <div class="col-12">
+                <nav class="breadcrumb bg-light mb-30">
+                    <a class="breadcrumb-item text-dark" href="#">Home</a>
+                    <a class="breadcrumb-item text-dark" href="#">Shop</a>
+                    <span class="breadcrumb-item active">Shopping Cart</span>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb End -->
+    {% if messages %}
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col">
+                {% for message in messages %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>Note:</strong> {{ message }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+
+    <!-- Cart Start -->
+    <div class="container-fluid">
+        <div class="row px-xl-5">
+            <div class="col-lg-8 table-responsive mb-5">
+                {% if products %}
+                <table class="table table-light table-borderless table-hover text-center mb-0">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Products</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody class="align-middle">
+                        {% for item in products %}
+                        <tr>
+                            <td class="align-middle">
+                                <!-- Access the first image related to the product -->
+                                {% if item.product.images.all %}
+                                    <img src="{{ item.product.images.first.image_path.url }}" alt="" style="width: 50px;">
+                                {% else %}
+                                    <img src="path/to/placeholder.jpg" alt="No Image" style="width: 50px;">
+                                {% endif %}
+                                {{ item.product.product_name }}
+                            </td>
+                            <td class="align-middle">&#8377; {{ item.discounted_price }}</td> <!-- Use discounted price -->
+                            
+                            <!-- Form for Quantity Update -->
+                           
+                            <form method="POST" action="{% url 'update_cart_quantity' item.product.product_id %}">
+                                {% csrf_token %}
+                                <td class="align-middle">
+                                    <div class="d-flex justify-content-center align-items-center">
+                                        <button type="submit" name="action" value="minus" class="btn btn-sm btn-primary mx-1">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                            
+                                        <input type="number" class="form-control form-control-sm bg-secondary border-0 text-center" 
+                                            name="quantity" value="{{ item.quantity }}" 
+                                            min="1" max="{{ item.product.product_quantity_on_hand }}" style="width: 60px;">
+                            
+                                        <button type="submit" name="action" value="plus" class="btn btn-sm btn-primary mx-1">
+                                            <i class="fa fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td class="align-middle">&#8377; {{ item.total_item_price }}</td> <!-- Total based on discounted price -->
+                            </form>
+
+                            <!-- Remove from cart -->
+                            <td class="align-middle">
+                                <form method="post" action="{% url 'remove_from_cart' item.product.product_id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fa fa-times"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                    <p>Your Cart is empty. Start adding products to your Cart!</p>
+                {% endif %}
+            </div>
+
+            <div class="col-lg-4">
+                <!-- <form class="mb-30" method="POST" action="">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <input type="text" class="form-control border-0 p-4" name="coupon_code" placeholder="Coupon Code">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="submit">Apply Coupon</button>
+                        </div>
+                    </div>
+                </form> -->
+
+                <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Cart Summary</span></h5>
+                <div class="bg-light p-30 mb-5">
+                    <div class="border-bottom pb-2">
+                        <div class="d-flex justify-content-between mb-3">
+                            <h6>Subtotal</h6>
+                            <h6>&#8377; {{ total_price|floatformat:2 }}</h6>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <h6 class="font-weight-medium">GST </h6>
+                            <h6 class="font-weight-medium">&#8377; {{ textprice|floatformat:2 }} (18 %)</h6>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-2">
+                        <div class="d-flex justify-content-between mt-2">
+                            <h5>Total</h5>
+                            <h5>&#8377;{{ grandtotal|floatformat:2 }} </h5>
+                        </div>
+                        {% if products %}
+                            <a href="{% url 'checkout' %}" class="btn btn-block btn-primary font-weight-bold my-3 py-3">Proceed To Checkout</a>
+                        {% else %}
+                        <a href="{% url 'checkout' %}" class="btn btn-block btn-primary font-weight-bold my-3 py-3" style="pointer-events: none; opacity: 0.5;">Proceed To Checkout</a>
+                        {% endif %}
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Cart End -->
+
+    <!-- Footer Start -->
+    {% include "footer.html" %}
+    {% block footer %}{% endblock footer %}
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    
+    <!-- Template Javascript -->
+    <script src="{% static 'js/main.js' %}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+    // Function to update the cart when quantity changes
+            function updateCart(input) {
+                const quantity = parseInt(input.value);
+                const maxQty = parseInt(input.max);
+                const minQty = 1;
+                const productId = input.getAttribute("data-id");
+                const price = parseFloat(input.getAttribute("data-price"));
+                
+                // Ensure the input is within the valid range
+                if (quantity < minQty) {
+                    input.value = minQty;
+                } else if (quantity > maxQty) {
+                    input.value = maxQty;
+                }
+                
+                // Calculate the new total price based on the discounted price
+                const totalPrice = price * parseInt(input.value);
+                        
+                        // Send the updated data to the server using AJAX to update the cart
+                        // This assumes an API endpoint or view for updating the cart.
+                fetch(`/update-cart-quantity/${productId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value  // CSRF token if using Django
+                    },
+                    body: JSON.stringify({
+                        product_id: productId,
+                        quantity: input.value,
+                        total_price: totalPrice
+                    })
+                })
+                .then(response => response.json())  // Parse the JSON response
+                .then(data => {
+                    if (data.error) {
+                        console.error('Error:', data.error);  // Handle the error message from the response
+                        alert(data.error);  // Show an alert with the error
+                    } else {
+                        console.log('Cart updated:', data.success);  // Handle success response
+                        alert(data.success);  // Show success message
+                    }
+                })
+                .catch(error => {
+                    console.error('Error updating the cart:', error);
+                });
+            }
+
+            // Handle incrementing and decrementing the quantity
+            document.querySelectorAll('.btn-plus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const input = this.closest('.input-group').querySelector('input');
+                    let quantity = parseInt(input.value);
+                    if (quantity < parseInt(input.max)) {
+                        input.value = quantity + 1;
+                        updateCart(input);
+                    } else {
+                        alert('Maximum quantity reached');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.btn-minus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const input = this.closest('.input-group').querySelector('input');
+                    let quantity = parseInt(input.value);
+                    if (quantity > 1) {
+                        input.value = quantity - 1;
+                        updateCart(input);
+                    } else {
+                        alert('Quantity cannot be less than 1');
+                    }
+                });
+            });
+        });
+
+    </script>
+</body>
+
+</html>
+{% endblock navbar %}

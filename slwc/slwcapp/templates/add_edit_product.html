@@ -1,0 +1,299 @@
+{% extends "navbar_admin.html" %}
+{% block navbar_admin %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Add Product - Shree Laxmi Watch Co.</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <style>
+        .image-wrapper {
+        display: inline-block;
+        margin: 10px;
+        text-align: center;
+        }
+        
+        .image-wrapper img {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        #image-preview {
+            margin-top: 15px;
+        }
+    </style>    
+</head>
+
+<body>
+
+    <div class="container-fluid pt-5 pb-3">
+        <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4">
+            <span class="bg-secondary pr-3">
+                {% if product %}
+                    Edit Product
+                {% else %}
+                    Add New Product
+                {% endif %}
+            </span>
+        </h2>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <!-- Display form errors if any -->
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <ul>
+                                {% for field in form %}
+                                    {% if field.errors %}
+                                        <li>{{ field.label }}:
+                                            <ul>
+                                                {% for error in field.errors %}
+                                                    <li>{{ error }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Display custom error if any -->
+                    {% if error %}
+                        <div class="alert alert-danger">
+                            <ul>
+                                <li>{{ error }}</li>
+                            </ul>
+                        </div>
+                    {% endif %}
+
+
+                    <!-- Product Name -->
+                    <div class="form-group">
+                        <label for="product_name">Product Name</label>
+                        <input type="text" class="form-control" id="product_name" name="product_name" value="{{  product.product_name }}" required>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select class="form-control" id="category" name="cat_name" onchange="loadSubcategories()" required>
+                            <option value="">Select Category</option>
+                            {% for category in categories %}
+                                <option value="{{ category.cat_id }}" {% if product and product.sub_cat_id.cat_id == category.cat_id %} selected {% endif %}>{{ category.cat_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Subcategory -->
+                    <div class="form-group">
+                        <label for="subcategory">Subcategory</label>
+                        <select class="form-control" id="subcategory" name="sub_cat_id" required>
+                            <option value="">Select Subcategory</option>
+                            {% for subcategory in subcategories %}
+                                <option value="{{ subcategory.sub_cat_id }}" {% if product and product.sub_cat_id.sub_cat_id == subcategory.sub_cat_id %} selected {% endif %}>{{ subcategory.cat_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Brand -->
+                    <div class="form-group">
+                        <label for="brand">Brand</label>
+                        <select class="form-control" id="brand_id" name="brand_id" required>
+                            <option value="">Select Brand</option>
+                            {% for brand in brands %}
+                                <option value="{{ brand.brand_id }}" {% if product and product.brand_id.brand_id == brand.brand_id %} selected {% endif %}>{{ brand.brand_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Product Price -->
+                    <div class="form-group">
+                        <label for="price">Product Price</label>
+                        <input type="number" class="form-control" id="product_price" name="product_price" step="0.01" value="{{ product.product_price }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product_images_first">First Product Image</label>
+                        <input type="file" class="form-control-file" id="product_images_first" name="product_images" accept="image/*" {% if not product %} required {% endif %}>
+                        {% if product and product.images.first %}
+                            <div id="image-preview-first">
+                                <img src="{{ product.images.first.image_path.url }}" alt="Product Image" class="img-fluid" width="100">
+                            </div>
+                        {% else %}
+                            <div id="image-preview-first"></div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Other Product Images -->
+                    <div class="form-group">
+                        <label for="product_images_other">Other Product Images</label>
+                        <input type="file" class="form-control-file" id="product_images_other" name="product_images" accept="image/*" multiple>
+                        {% if product %}
+                            <div id="image-preview-other">
+                                {% for image in product.images.all %}
+                                    <img src="{{ image.image_path.url }}" alt="Other Product Image" class="img-fluid" width="100">
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div id="image-preview-other"></div>
+                        {% endif %}
+                    </div>
+                    <!-- Offer -->
+                    <div class="form-group">
+                        <label for="offer">Offer (optional)</label>
+                        <select class="form-control" id="offer" name="offer">
+                            <option value="">Select Offer</option>
+                            {% for offer in offers %}
+                                <option value="{{ offer.offer_id }}" {% if product and product.offer_details_set.first and product.offer_details_set.first.offer_id.offer_id == offer.offer_id %} selected {% endif %}>
+                                    {{ offer.offer_name }} - {{ offer.offer_discount }}% OFF
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Product Description -->
+                    <div class="form-group">
+                        <label for="product_description">Product Description</label>
+                        <textarea class="form-control" id="product_description" name="product_description" required>{{ product.product_description }}</textarea>
+                    </div>
+
+                    <!-- Product Quantity -->
+                    <div class="form-group">
+                        <label for="quantity_on_hand">Product Quantity</label>
+                        <input type="number" class="form-control" id="product_quantity_on_hand" name="product_quantity_on_hand" value="{{ product.product_quantity_on_hand }}" required>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-block">
+                        {% if product %}
+                            Update Product
+                        {% else %}
+                            Add Product
+                        {% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script>
+       // Function to load subcategories based on category selection
+        function loadSubcategories() {
+            var categoryId = document.getElementById("category").value;
+            if (!categoryId) {
+                return;
+            }
+            $.ajax({
+                url: "{% url 'load_subcategories' %}",  // Django URL for loading subcategories
+                data: { 'category_id': categoryId },
+                success: function(response) {
+                    var subcategorySelect = document.getElementById("subcategory");
+                    // Clear previous subcategories
+                    subcategorySelect.innerHTML = '<option value="">Select Subcategory</option>';
+                    // Populate new subcategories
+                    response.subcategories.forEach(function(subcategory) {
+                        subcategorySelect.innerHTML += '<option value="' + subcategory.sub_cat_id + '">' + subcategory.sub_cat_name + '</option>';
+                    });
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error loading subcategories:", error);
+                }
+            });
+        }
+
+        document.getElementById('product_images_first').addEventListener('change', function(event) {
+            const files = event.target.files;
+            const previewContainer = document.getElementById('image-preview-first');
+            
+            // Clear any previous previews
+            previewContainer.innerHTML = '';
+        
+            // Loop through the selected files and display each with a number
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                
+                // Create a div to hold the image and its number
+                const imageWrapper = document.createElement('div');
+                imageWrapper.classList.add('image-wrapper');
+                
+                // Create an img element to show the image
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                img.alt = `Image ${i + 1}`;
+                img.style.maxWidth = '100px';
+                img.style.marginRight = '10px';
+                
+                // Create a span to show the image number
+                const imageNumber = document.createElement('span');
+                imageNumber.textContent = `Image ${i + 1}`;
+                imageNumber.style.fontSize = '14px';
+                imageNumber.style.marginLeft = '10px';
+        
+                // Append the image and number to the wrapper
+                imageWrapper.appendChild(img);
+                imageWrapper.appendChild(imageNumber);
+                
+                // Append the wrapper to the preview container
+                previewContainer.appendChild(imageWrapper);
+            }
+        });
+        
+        document.getElementById('product_images_other').addEventListener('change', function(event) {
+            const files = event.target.files;
+            const previewContainer = document.getElementById('image-preview-other');
+            
+            // Clear any previous previews
+            previewContainer.innerHTML = '';
+        
+            // Loop through the selected files and display each with a number
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                
+                // Create a div to hold the image and its number
+                const imageWrapper = document.createElement('div');
+                imageWrapper.classList.add('image-wrapper');
+                
+                // Create an img element to show the image
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                img.alt = `Image ${i + 1}`;
+                img.style.maxWidth = '100px';
+                img.style.marginRight = '10px';
+                
+                // Create a span to show the image number
+                const imageNumber = document.createElement('span');
+                imageNumber.textContent = `Image ${i + 1}`;
+                imageNumber.style.fontSize = '14px';
+                imageNumber.style.marginLeft = '10px';
+        
+                // Append the image and number to the wrapper
+                imageWrapper.appendChild(img);
+                imageWrapper.appendChild(imageNumber);
+                
+                // Append the wrapper to the preview container
+                previewContainer.appendChild(imageWrapper);
+            }
+        });
+        
+
+        
+    </script>
+</body>
+
+</html>
+{% endblock %}

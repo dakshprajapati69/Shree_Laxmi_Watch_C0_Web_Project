@@ -1,0 +1,203 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration - Shree Laxmi Watch Co.</title>
+  <link rel="stylesheet" href="{% static 'css/logins.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <script src="{% static 'js/reg.js' %}" defer></script>
+</head>
+<body>
+  <div class="wrapper">
+    <header>Signup Form</header>
+    <form method="post" action={% url 'signup' %} class="">
+      {% csrf_token %}
+      <div class="field username">
+        <div class="input-area">
+            <input type="text" id="username" name="username" placeholder="Username">
+            <i class="icon fas fa-user"></i>
+            <i class="error error-icon fas fa-exclamation-circle"></i>
+        </div>
+        <div class="error error-txt">Username can't be blank</div>
+    </div>
+    
+    <div class="field first-name">
+        <div class="input-area">
+            <input type="text" id="first-name" name="first-name" placeholder="First Name">
+            <i class="icon fas fa-user"></i>
+            <i class="error error-icon fas fa-exclamation-circle"></i>
+        </div>
+        <div class="error error-txt">First Name can't be blank</div>
+    </div>
+    
+    <div class="field last-name">
+        <div class="input-area">
+            <input type="text" id="last-name" name="last-name" placeholder="Last Name">
+            <i class="icon fas fa-user"></i>
+            <i class="error error-icon fas fa-exclamation-circle"></i>
+        </div>
+        <div class="error error-txt">Last Name can't be blank</div>
+    </div>
+    
+    <div class="field email">
+        <div class="input-area">
+            <input type="text" id="email" name="email" placeholder="Email Address">
+            <i class="icon fas fa-envelope"></i>
+            <i class="error error-icon fas fa-exclamation-circle"></i>
+        </div>
+        <div class="error error-txt">Email can't be blank</div>
+    </div>
+    
+    <div class="field phone">
+        <div class="input-area">
+            <input type="text" id="phone" name="phone" placeholder="Phone Number">
+            <i class="icon fas fa-phone"></i>
+            <i class="error error-icon fas fa-exclamation-circle"></i>
+        </div>
+        <div class="error error-txt">Phone number can't be blank</div>
+    </div>
+    
+    <div class="field address">
+        <div class="input-area">
+            <input type="text" id="address" name="address" placeholder="Address">
+            <i class="icon fas fa-map-marker-alt"></i>
+            <i class="error error-icon fas fa-exclamation-circle"></i>
+        </div>
+        <div class="error error-txt">Address can't be blank</div>
+    </div>
+
+    <div class="field state">
+        <label>State:</label>
+        <select id="state" name="state">
+            <option value="">Select State</option>
+            {% for state in states %}
+                <option value="{{ state.state_code }}">{{ state.state_name }}</option>
+            {% endfor %}
+        </select>
+        <div class="error error-txt">Please select a state</div>
+      </div>
+      
+      <!-- City -->
+      <div class="field city">
+        <label>City:</label>
+        <select id="city" name="city">
+            <option value="">Select City</option>
+        </select>
+        <div class="error error-txt">Please select a city</div>
+      </div>
+      
+      <!-- Area -->
+      <div class="field area">
+        <label>Area:</label>
+        <select id="area" name="area">
+            <option value="">Select Area</option>
+        </select>
+        <div class="error error-txt">Please select an area</div>
+      </div>
+    
+    
+    <div class="field password">
+        <div class="input-area">
+            <input type="password" id="password" name="password" placeholder="Password">
+            <i class="icon fas fa-lock"></i>
+            <i class="error error-icon fas fa-exclamation-circle"></i>
+        </div>
+        <div class="error error-txt">Password can't be blank</div>
+    </div>
+    
+    <div class="field confirm-password">
+        <div class="input-area">
+            <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm Password">
+            <i class="icon fas fa-lock"></i>
+            <i class="error error-icon fas fa-exclamation-circle"></i>
+        </div>
+        <div class="error error-txt">Passwords do not match</div>
+    </div>
+    
+    <div class="field gender">
+        <label>Gender:</label>
+        <div class="input-area radio-inline">
+            <input type="radio" id="gender-male" name="gender" value="male">
+            <label for="gender-male">Male</label>
+            <input type="radio" id="gender-female" name="gender" value="female">
+            <label for="gender-female">Female</label>
+        </div>
+        <div class="error-txt error">Please select your gender.</div>
+    </div>
+      <button type="submit">Register</button>
+    </form>
+    
+    {% if Alert %}
+        <script>
+            alert('{{Alert}}')
+        </script>
+    {% endif %}
+    {% if already %}
+        <script>
+            alert('{{already}}')
+        </script>
+    {% endif %}
+    {% if error %}
+    <script>
+        alert('{{error}}')
+    </script>
+    {% endif %}
+    <div class="sign-txt">Already a member? <a href={% url "login" %}>Login now</a></div>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const stateDropdown = document.getElementById("state");
+        const cityDropdown = document.getElementById("city");
+        const areaDropdown = document.getElementById("area");
+
+        // Load cities when a state is selected
+        stateDropdown.addEventListener("change", function() {
+            const stateId = stateDropdown.value;
+            
+            // Clear previous city and area options
+            cityDropdown.innerHTML = '<option value="">Select City</option>';
+            areaDropdown.innerHTML = '<option value="">Select Area</option>';
+
+            if (stateId) {
+                fetch(`/load-cities/?state_id=${stateId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        data.forEach(city => {
+                            let option = document.createElement("option");
+                            option.value = city.city_code;
+                            option.textContent = city.city_name;
+                            cityDropdown.appendChild(option);
+                        });
+                    });
+            }
+        });
+
+        // Load areas when a city is selected
+        cityDropdown.addEventListener("change", function() {
+            const cityId = cityDropdown.value;
+
+            // Clear previous area options
+            areaDropdown.innerHTML = '<option value="">Select Area</option>';
+
+            if (cityId) {
+                fetch(`/load-areas/?city_id=${cityId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        data.forEach(area => {
+                            let option = document.createElement("option");
+                            option.value = area.area_code;
+                            option.textContent = area.area_name;
+                            areaDropdown.appendChild(option);
+                        });
+                    });
+            }
+        });
+    });
+
+    </script>
+    
+</body>
+</html>

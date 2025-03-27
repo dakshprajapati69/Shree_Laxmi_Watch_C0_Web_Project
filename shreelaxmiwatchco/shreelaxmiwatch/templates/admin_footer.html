@@ -1,0 +1,21 @@
+<footer class="admin-footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <p>&copy; {{ current_year }} Shree Laxmi Watch Co. | Admin Panel</p>
+                <p>
+                    <a href="{% url 'admin_dashboard' %}" class="admin-footer-link">Admin Dashboard</a> |
+                    <a href="{% url 'logout' %}" class="admin-footer-link">Logout</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var currentYear = new Date().getFullYear();
+        document.querySelectorAll('.current-year').forEach(function (element) {
+            element.textContent = currentYear;
+        });
+    });
+</script>

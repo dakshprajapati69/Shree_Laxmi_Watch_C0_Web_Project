@@ -131,15 +131,15 @@ import os
 MEDIA_ROOT = os.path.join(BASE_DIR,'media')
 MEDIA_URL = '/media/'
 
-RAZORPAY_KEY_ID = 'rzp_test_fIqKmW4q5aSeP0'
-RAZORPAY_KEY_SECRET = 'UV7tambl09jUoOsTfcS7BPTT'
+RAZORPAY_KEY_ID = ''
+RAZORPAY_KEY_SECRET = ''
 
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'dakshprajapati382415@gmail.com'  # Replace with your email
-EMAIL_HOST_PASSWORD = 'kuxlrhdeyzywetdb'  # Replace with your email's app password
+EMAIL_HOST_USER = '@gmail.com'  # Replace with your email
+EMAIL_HOST_PASSWORD = ''  # Replace with your email's app password
 
 

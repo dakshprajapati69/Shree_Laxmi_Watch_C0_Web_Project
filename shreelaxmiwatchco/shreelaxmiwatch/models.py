@@ -83,6 +83,7 @@ class product(models.Model):
         ('Red', 'Red'),
         ('Beige', 'Beige'),
         ('Skeleton', 'Skeleton'),
+        ('Pink','Pink'),
     ]
 
     BELT_COLORS = [
@@ -98,12 +99,13 @@ class product(models.Model):
         ('Red', 'Red'),
         ('Beige', 'Beige'),
         ('Orange', 'Orange'),
+         ('Pink','Pink'),
     ]
 
     product_id = models.AutoField(primary_key=True)
     sub_cat_id = models.ForeignKey(sub_category, on_delete=models.CASCADE, related_name='products')
     brand_id = models.ForeignKey(brand, on_delete=models.CASCADE)
-    product_name = models.CharField(max_length=20)
+    product_name = models.CharField(max_length=100)
     product_price = models.IntegerField()
     product_description = models.CharField(max_length=100)
     product_quantity_on_hand = models.IntegerField()

@@ -182,9 +182,9 @@
                         <div class="d-flex align-items-center justify-content-center mt-2">
                             {% if product.discounted_price %}
                                 <h5 class="text-success">&#8377; {{ product.discounted_price|floatformat:2 }}</h5>
-                                <h6 class="text-muted ml-2"><del>&#8377; {{ product.original_price }}</del></h6>
+                                <h6 class="text-muted ml-2"><del>&#8377; {{ product.original_price|floatformat:2 }}</del></h6>
                             {% else %}
-                                <h5>&#8377; {{ product.original_price }}</h5>
+                                <h5>&#8377; {{ product.original_price|floatformat:2 }}</h5>
                             {% endif %}
                         </div>
                         <div class="d-flex align-items-center justify-content-center mb-1">
@@ -276,9 +276,9 @@
                         <div class="d-flex align-items-center justify-content-center mt-2">
                             {% if product.discounted_price %}
                                 <h5 class="text-success">&#8377; {{ product.discounted_price|floatformat:2 }}</h5>
-                                <h6 class="text-muted ml-2"><del>&#8377; {{ product.original_price }}</del></h6>
+                                <h6 class="text-muted ml-2"><del>&#8377; {{ product.original_price|floatformat:2 }}</del></h6>
                             {% else %}
-                                <h5>&#8377; {{ product.original_price }}</h5>
+                                <h5>&#8377; {{ product.original_price|floatformat:2 }}</h5>
                             {% endif %}
                         </div>
                         <div class="d-flex align-items-center justify-content-center mb-1">

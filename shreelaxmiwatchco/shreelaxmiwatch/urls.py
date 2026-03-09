@@ -66,6 +66,7 @@ urlpatterns = [
     path('admin_profile/', admin_profile, name='admin_profile'),
     path('cancel_product/', cancel_product, name='cancel_product'),
     path('cancelled_orders/', cancelled_orders, name='cancelled_orders'),
+    path('task/',HomeView.as_view(), name='task'),
 
     
 

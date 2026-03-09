@@ -203,7 +203,7 @@
                                 <label for="watch_dial_color" class="form-label">Watch Dial Color</label>
                                 <select class="form-control" id="watch_dial_color" name="watch_dial_color">
                                     <option value="">Select Dial Color</option>
-                                    {% for color, label in product.DIAL_COLORS %}
+                                    {% for color, label in pro.DIAL_COLORS %}
                                         <option value="{{ color }}" {% if product and product.watch_dial_color == color %} selected {% endif %}>{{ label }}</option>
                                     {% endfor %}
                                 </select>
@@ -214,7 +214,7 @@
                                 <label for="watch_belt_color" class="form-label">Watch Belt Color</label>
                                 <select class="form-control" id="watch_belt_color" name="watch_belt_color">
                                     <option value="">Select Belt Color</option>
-                                    {% for color, label in product.BELT_COLORS %}
+                                    {% for color, label in pro.BELT_COLORS %}
                                         <option value="{{ color }}" {% if product and product.watch_belt_color == color %} selected {% endif %}>{{ label }}</option>
                                     {% endfor %}
                                 </select>
@@ -259,9 +259,7 @@
                 </div>
 
                 <!-- Footer -->
-                <footer class="footer">
-                    <span>© 2024 Shree Laxmi Watch Co. Designed by Sim Lalit College</span>
-                </footer>
+                {% include 'admin_footer.html' %}
             </div>
         </div>
 

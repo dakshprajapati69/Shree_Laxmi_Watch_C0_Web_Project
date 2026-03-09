@@ -22,6 +22,7 @@ import string
 from django.core.mail import send_mail
 from django.contrib import messages
 logger = logging.getLogger(__name__)
+from django.views.generic import TemplateView
 
 from django.db.models import Avg, Count
 
@@ -277,6 +278,8 @@ def contact(request):
         return render(request,'contact.html',{'catdata':categorydata,'wishlist_count': wishlist_count,
         'cart_count': cart_count,})
 
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+
 def shop(request, id=None, filter_type=None):
     # Check if user is logged in
     if 'email' in request.session:
@@ -355,7 +358,18 @@ def shop(request, id=None, filter_type=None):
     show_count = int(request.GET.get('show', 10))  # Default to 10
 
     # Slice the queryset after all filtering
-    productdata = productdata[:show_count]
+    # Set how many products to show per page
+    per_page = int(request.GET.get('show', 12))  # Default to 12 per page
+
+    # Setup pagination
+    paginator = Paginator(productdata, per_page)
+    page_number = request.GET.get('page')
+    try:
+        productdata = paginator.page(page_number)
+    except PageNotAnInteger:
+        productdata = paginator.page(1)
+    except EmptyPage:
+        productdata = paginator.page(paginator.num_pages)
 
     # Get all categories and related data
     categorydata = category.objects.all()
@@ -1104,13 +1118,14 @@ def load_subcategories(request):
         return JsonResponse({'subcategories': []})
 
 from django.core.exceptions import ValidationError
+from .models import product as Product
 
 def add_or_edit_product(request, product_id=None):
     categories = category.objects.all()
     subcategories = sub_category.objects.all()
     brands = brand.objects.all()
     offers = offer.objects.all()
-
+    
     if product_id:
         product_instance = get_object_or_404(product, product_id=product_id)
     else:
@@ -1153,6 +1168,22 @@ def add_or_edit_product(request, product_id=None):
                 product_instance.watch_belt_color = watch_belt_color
                 product_instance.save()
 
+                offer_id = request.POST.get('offer')
+                if offer_id:
+                    selected_offer = get_object_or_404(offer, offer_id=offer_id)
+                    # Check if an offer already exists for this product
+                    existing_offer = offer_details.objects.filter(product_id=product_instance).first()
+                    if existing_offer:
+                        existing_offer.offer_id = selected_offer
+                        existing_offer.save()
+                    else:
+                        offer_details.objects.create(
+                            offer_id=selected_offer,
+                            
+                            product_id=product_instance
+                        )
+
+
                 # Redirect to the product list page after saving the changes
                 return redirect('products')  # Redirecting to product list page
 
@@ -1187,6 +1218,7 @@ def add_or_edit_product(request, product_id=None):
                         offer_id=selected_offer,
                         product_id=new_product
                     )
+                    print(selected_offer)
 
                 # Redirect to the product list page after saving the new product
                 return redirect('products')  # Redirecting to product list page
@@ -1225,7 +1257,8 @@ def add_or_edit_product(request, product_id=None):
             'subcategories': subcategories,
             'brands': brands,
             'offers': offers,
-            'product': product_instance
+            'product': product_instance,
+            'pro': Product,
         })
 
 def add_or_edit_offer(request, offer_id=None):
@@ -2206,4 +2239,7 @@ def cancelled_orders(request):
     # Filter orders where is_cancel is True
     cancelled_orders = order.objects.filter(is_cancel=True)
     return render(request, 'cancelled_order_list.html', {'orders': cancelled_orders})
+
+class HomeView(TemplateView):
+    template_name = 'task.html'
 
